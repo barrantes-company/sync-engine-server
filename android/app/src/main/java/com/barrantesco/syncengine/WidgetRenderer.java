@@ -161,7 +161,7 @@ final class WidgetRenderer {
 
     // ---------------------------------------------------------------- Caras
 
-    /** 5x2: gradiente eléctrico, barrido superior y aviso con giro entre fases. */
+    /** 5x2: gradiente eléctrico con un barrido corto que no compite con la hora. */
     private static void chromatic(Canvas cv, S s) {
         if (!s.transparent) chromaticBg(cv, s.w, s.h);
         ambientGlow(cv, s);
@@ -175,17 +175,17 @@ final class WidgetRenderer {
         sweep.setShader(new LinearGradient(0f, 0f, s.w * 0.34f, 0f,
                 new int[] {0x004DE4FF, 0xFF4DE4FF, 0x0062E2CF}, null,
                 Shader.TileMode.CLAMP));
-        float x = s.phase == 0 ? s.w * 0.08f : s.w * 0.58f;
+        float x = s.phase == 0 ? s.w * 0.24f : s.w * 0.42f;
         cv.drawRoundRect(new RectF(x, 0f, Math.min(s.w, x + s.w * 0.34f),
                 Math.max(2f, s.d)), s.d, s.d, sweep);
     }
 
-    /** 3x2: composición compacta y aviso que sube desde la base. */
+    /** 3x2: composición compacta y aviso con un desplazamiento corto. */
     private static void compact(Canvas cv, S s) {
         if (!s.transparent) compactBg(cv, s.w, s.h);
         ambientGlow(cv, s);
         statusButtons(cv, s, s.w * 0.80f, s.h * 0.40f, false);
-        float y = s.banner && s.phase == 0 ? s.h * 0.76f : s.h * 0.70f;
+        float y = s.banner && s.phase == 0 ? s.h * 0.73f : s.h * 0.70f;
         if (s.banner) banner(cv, s, s.w * 0.50f, y, s.w * 0.88f);
         else idleBanner(cv, s, s.w * 0.50f, s.h * 0.70f, s.w * 0.88f, false);
     }
@@ -201,8 +201,8 @@ final class WidgetRenderer {
             Paint halo = paint();
             halo.setStyle(Paint.Style.STROKE);
             halo.setStrokeWidth(Math.max(1f, s.d));
-            halo.setColor(s.phase == 0 ? 0xCC4DE4FF : 0x334DE4FF);
-            float pulse = s.phase == 0 ? s.h * 0.09f : s.h * 0.15f;
+            halo.setColor(s.phase == 0 ? 0x994DE4FF : 0x554DE4FF);
+            float pulse = s.phase == 0 ? s.h * 0.10f : s.h * 0.12f;
             cv.drawCircle(cx - s.h * 0.12f, cy, pulse, halo);
         }
     }
@@ -215,7 +215,7 @@ final class WidgetRenderer {
         if (s.banner) banner(cv, s, s.w * 0.50f, s.h * 0.70f, s.w * 0.88f);
         else idleBanner(cv, s, s.w * 0.50f, s.h * 0.70f, s.w * 0.88f, true);
 
-        float y = s.phase == 0 ? s.h * 0.20f : s.h * 0.82f;
+        float y = s.phase == 0 ? s.h * 0.42f : s.h * 0.58f;
         Paint scan = paint();
         scan.setShader(new LinearGradient(0f, y, s.w, y,
                 new int[] {0x0070FFB1, 0xFF70FFB1, 0x0070FFB1}, null,
@@ -325,12 +325,12 @@ final class WidgetRenderer {
         horizon.setShader(null);
     }
 
-    /** Glow ambiental que respira entre las dos fases del ViewFlipper. */
+    /** Glow ambiental de baja amplitud entre las dos fases del ViewFlipper. */
     private static void ambientGlow(Canvas cv, S s) {
-        float intensity = s.animations ? (s.phase == 0 ? 0.28f : 0.52f) : 0.38f;
+        float intensity = s.animations ? (s.phase == 0 ? 0.28f : 0.36f) : 0.32f;
         int alpha = Math.max(0, Math.min(255, Math.round(intensity * 255f)));
         int color = (alpha << 24) | (CYAN & 0x00FFFFFF);
-        float cx = s.phase == 1 ? s.w * 0.62f : s.w * 0.40f;
+        float cx = s.phase == 1 ? s.w * 0.54f : s.w * 0.46f;
         Paint p = paint();
         p.setShader(new RadialGradient(cx, s.h * 0.10f, Math.max(s.w, s.h) * 0.85f,
                 color, 0x00000000, Shader.TileMode.CLAMP));

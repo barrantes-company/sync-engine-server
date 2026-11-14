@@ -55,7 +55,7 @@ public final class MainActivity extends Activity {
         title.setPadding(0, dp(7), 0, dp(4));
         page.addView(title, matchWrap());
 
-        TextView intro = text("Personaliza el widget y sus avisos. Tu cuenta se administra desde la aplicación principal.", 14, MUTED);
+        TextView intro = text("Elige qué información mostrar en el widget.", 14, MUTED);
         intro.setPadding(0, 0, 0, dp(22));
         page.addView(intro, matchWrap());
 
@@ -65,18 +65,24 @@ public final class MainActivity extends Activity {
         card.setBackground(roundRect(CARD, dp(20)));
         page.addView(card, matchWrap());
 
-        card.addView(section("APARIENCIA"), matchWrap());
-        card.addView(toggle("Mostrar contadores", AppSettings.showCounters(this), value ->
+        card.addView(section("ESENCIAL"), matchWrap());
+        card.addView(toggle("Contadores en el widget", AppSettings.showCounters(this), value ->
                 AppSettings.setShowCounters(this, value)), matchWrap());
-        card.addView(toggle("Formato horario del dispositivo", AppSettings.auto24h(this), value ->
-                AppSettings.setAuto24h(this, value)), matchWrap());
-        card.addView(toggle("Formato de 24 horas", AppSettings.use24h(this), value ->
-                AppSettings.setUse24h(this, value)), matchWrap());
-        card.addView(toggle("Estelas animadas", AppSettings.animations(this), value ->
+        card.addView(toggle("Animación sutil", AppSettings.animations(this), value ->
                 AppSettings.setAnimations(this, value)), matchWrap());
 
+        card.addView(section("HORA"), matchWrap());
+        Switch format24 = toggle("Usar formato de 24 horas", AppSettings.use24h(this), value ->
+                AppSettings.setUse24h(this, value));
+        card.addView(format24, matchWrap());
+        format24.setVisibility(AppSettings.auto24h(this) ? View.GONE : View.VISIBLE);
+        card.addView(toggle("Usar formato del dispositivo", AppSettings.auto24h(this), value -> {
+            AppSettings.setAuto24h(this, value);
+            format24.setVisibility(value ? View.GONE : View.VISIBLE);
+        }), matchWrap());
+
         card.addView(section("AVISOS"), matchWrap());
-        card.addView(toggle("Notificaciones", AppSettings.notifications(this), value -> {
+        card.addView(toggle("Notificaciones de actividad", AppSettings.notifications(this), value -> {
             AppSettings.setNotifications(this, value);
             if (value) {
                 requestNotificationPermission();
@@ -108,12 +114,8 @@ public final class MainActivity extends Activity {
         });
         card.addView(zones, matchWrap());
 
-        TextView serverNote = text("Servidor SYNC ENGINE: configurado automáticamente. No requiere ajustes manuales.", 12, MUTED);
-        serverNote.setPadding(0, dp(18), 0, dp(4));
-        page.addView(serverNote, matchWrap());
-
-        TextView footer = text("Los cambios se aplican directamente al widget.", 12, MUTED);
-        footer.setPadding(0, dp(12), 0, 0);
+        TextView footer = text("Los cambios se aplican al instante.", 12, MUTED);
+        footer.setPadding(0, dp(16), 0, 0);
         page.addView(footer, matchWrap());
 
         ScrollView scroll = new ScrollView(this);
