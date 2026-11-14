@@ -594,7 +594,7 @@ html[data-se-theme="energy"] #chat-messages .chat-bubble-received, html[data-se-
   gap: 8px;
   margin: 0 4px 5px !important;
   color: var(--text-muted) !important;
-  font-size: 10px !important;
+  font-size: 11px !important;
   line-height: 1.2 !important;
 }
 
@@ -1119,7 +1119,7 @@ img.se-image-failed {
   gap: 8px;
   margin: 0 4px 5px !important;
   color: var(--se-text-muted) !important;
-  font-size: 10px !important;
+  font-size: 11px !important;
   line-height: 1.2 !important;
 }
 
@@ -1153,7 +1153,7 @@ img.se-image-failed {
 
 .chat-appearance-preview-title {
   color: #64748b;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -1185,7 +1185,7 @@ img.se-image-failed {
 .chat-appearance-contrast-status {
   margin: 0;
   color: #64748b;
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.4;
 }
 
@@ -1570,7 +1570,7 @@ html[data-se-theme="energy"] .message-footer-bar button { border-color: #345b84 
 
 .msg-meta {
   color: var(--se-text-muted) !important;
-  font-size: 10px !important;
+  font-size: 11px !important;
 }
 
 #input-container {
@@ -2258,7 +2258,7 @@ html[data-se-theme="energy"] #contact-search-input:focus {
 .sidebar-section-kicker,
 .profile-section-label {
   color: #64748b;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: .12em;
   line-height: 1.2;
@@ -2506,7 +2506,7 @@ html[data-se-theme="energy"] #contact-search-input:focus {
 .workspace-overview-item span {
   overflow: hidden;
   color: #64748b;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -2989,3 +2989,31 @@ html[data-se-theme="energy"] #chat-messages .chat-bubble-received, html[data-se-
 #channels-list .channel-item { min-height: 72px !important; margin: 0 !important; padding: 11px 10px !important; background: var(--card-hover-bg) !important; border-color: var(--border-subtle) !important; color: var(--text-primary) !important; }
 #channels-list .channel-item:hover, #channels-list .channel-item:focus-visible, #channels-list .channel-item.is-active { background: var(--card-active-bg) !important; border-color: var(--accent-gold) !important; }
 @media (max-width: 640px) { #chat-messages { padding-inline: 14px !important; } #chat-messages > .msg-item .chat-bubble-inner { max-width: 88% !important; } }
+
+/* visual-20: accessibility layer (SVG icons, 44px hit areas, high-contrast focus). */
+.se-icon { width: 16px; height: 16px; flex-shrink: 0; pointer-events: none; }
+.se-icon-done { display: none; }
+.saving-mode > .se-icon-idle, .copied > .se-icon-idle { display: none; }
+.saving-mode > .se-icon-done, .copied > .se-icon-done { display: block; }
+.copied { color: var(--wa-teal) !important; }
+.wa-inline-edit-btn { display: inline-flex !important; align-items: center; justify-content: center; }
+.se-touch, .wa-inline-edit-btn { position: relative; }
+.se-touch::after, .wa-inline-edit-btn::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+#auth-screen, #sync-intro-screen, #sync-engine-nav-rail { --se-focus-ring: #7dd3fc; }
+:focus-visible {
+  outline: 2px solid var(--se-focus-ring, var(--text-primary, #0a1a3a)) !important;
+  outline-offset: 2px !important;
+}
+.composer-field:focus-visible { outline: none !important; }
+#normal-input-bar:has(.composer-field:focus-visible) {
+  outline: 2px solid var(--accent-gold-dark, #4a647d) !important;
+  outline-offset: 2px;
+}

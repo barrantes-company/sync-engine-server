@@ -10,7 +10,7 @@
 .sync-intro-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; animation: intro-content-in .9s cubic-bezier(.16, 1, .3, 1) both; }
 .sync-intro-mark { width: clamp(72px, 10vw, 112px); height: clamp(72px, 10vw, 112px); object-fit: contain; filter: drop-shadow(0 0 18px rgba(56, 189, 248, .65)) drop-shadow(0 0 42px rgba(129, 140, 248, .3)); animation: intro-mark-charge 1.8s ease-in-out both; }
 .sync-intro-wordmark { margin-top: 14px; color: #f8fafc; font: 800 clamp(19px, 2.8vw, 30px)/1 Inter, sans-serif; letter-spacing: .16em; }
-.sync-intro-byline { margin-top: 8px; color: rgba(148, 163, 184, .82); font: 500 10px/1 ui-monospace, monospace; letter-spacing: .34em; }
+.sync-intro-byline { margin-top: 8px; color: rgba(148, 163, 184, .82); font: 500 11px/1 ui-monospace, monospace; letter-spacing: .34em; }
 .sync-intro-message { margin: 18px 0 0; color: rgba(148, 163, 184, .72); font: 500 11px/1.4 Inter, sans-serif; letter-spacing: .04em; }
 .sync-intro-loader { position: relative; width: 124px; height: 2px; margin-top: 28px; overflow: hidden; border-radius: 999px; background: rgba(148, 163, 184, .16); }
 .sync-intro-loader span { display: block; width: 42%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #38bdf8, #818cf8); box-shadow: 0 0 12px #38bdf8; animation: intro-loader 1.7s ease-in-out infinite; }

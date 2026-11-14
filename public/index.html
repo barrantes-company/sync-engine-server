@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <title>SYNC ENGINE | Mensajería Privada &amp; Workspace</title>
 <meta name="description" content="Private messaging, real-time synchronization, and workspace platform.">
 <meta property="og:title" content="SYNC ENGINE | Mensajería Privada &amp; Workspace">
@@ -20,7 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/sync_effects.css">
-<link rel="stylesheet" href="/visual-refinement.css?v=visual-19">
+<link rel="stylesheet" href="/visual-refinement.css?v=visual-20">
 <script>
 (function () {
   const current = new URL(location.href);
@@ -106,7 +106,7 @@
         <div id="display-name-group" class="auth-field hidden">
           <label for="auth-display-name">Nombre Personalizado (sin emojis)</label>
           <input type="text" id="auth-display-name" title="Nombre personalizado" placeholder="ej. Laptop de Jose" autocomplete="name">
-          <p class="text-[10px] text-[#94A3B8] mt-1 font-mono">Se generará automáticamente tu ID único inmutable (ej. SYNC-9482) tras verificar tu correo.</p>
+          <p class="text-[11px] text-[#94A3B8] mt-1 font-mono">Se generará automáticamente tu ID único inmutable (ej. SYNC-9482) tras verificar tu correo.</p>
         </div>
 
         <div id="otp-verification-group" class="auth-field hidden">
@@ -346,7 +346,7 @@
             <label class="wa-field-label" for="input-profile-about">Info.</label>
             <div class="wa-editable-row" id="row-edit-about">
               <input type="text" id="input-profile-about" class="wa-inline-input" value="What's happening?" readonly>
-              <button class="wa-inline-edit-btn" id="btn-edit-about" type="button" title="Editar Info.">✎</button>
+              <button class="wa-inline-edit-btn" id="btn-edit-about" type="button" title="Editar Info." aria-label="Editar Info." data-label-edit="Editar Info." data-label-save="Guardar Info."><svg class="se-icon se-icon-idle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg><svg class="se-icon se-icon-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
             </div>
           </div>
 
@@ -355,7 +355,7 @@
             <label class="wa-field-label" for="profile-name-input">Nombre</label>
             <div class="wa-editable-row" id="row-edit-name">
               <input type="text" id="profile-name-input" maxlength="35" title="Nombre, sin emojis" placeholder="Tu nombre" class="wa-inline-input">
-              <button class="wa-inline-edit-btn" id="btn-edit-name" type="button" title="Guardar Nombre">✎</button>
+              <button class="wa-inline-edit-btn" id="btn-edit-name" type="button" title="Editar nombre" aria-label="Editar nombre" data-label-edit="Editar nombre" data-label-save="Guardar nombre"><svg class="se-icon se-icon-idle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg><svg class="se-icon se-icon-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
             </div>
           </div>
 
@@ -383,7 +383,7 @@
             <label class="wa-field-label" for="input-profile-phone">Teléfono</label>
             <div class="wa-editable-row">
               <input type="text" id="input-profile-phone" class="wa-inline-input" value="+51 977 838 232" readonly>
-              <button class="wa-inline-edit-btn" id="btn-copy-phone" type="button" title="Copiar teléfono">📋</button>
+              <button class="wa-inline-edit-btn" id="btn-copy-phone" type="button" title="Copiar teléfono" aria-label="Copiar teléfono"><svg class="se-icon se-icon-idle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="se-icon se-icon-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
             </div>
           </div>
 
@@ -393,7 +393,7 @@
             <div class="wa-editable-row wa-immutable-row">
               <span id="profile-sync-id" class="wa-inline-input font-mono">SYNC-0000</span>
               <span class="wa-immutable-badge" title="Asignado por el servidor al crear la cuenta; no editable">🔒 Inmutable</span>
-              <button id="copy-sync-id-btn" type="button" class="wa-inline-edit-btn" title="Copiar mi Código SYNC">📋</button>
+              <button id="copy-sync-id-btn" type="button" class="wa-inline-edit-btn" title="Copiar mi Código SYNC" aria-label="Copiar mi Código SYNC"><svg class="se-icon se-icon-idle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="se-icon se-icon-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
             </div>
           </div>
 
@@ -660,23 +660,23 @@
             <div class="flex items-center gap-2 min-w-0 flex-1">
               <span class="font-bold text-sm flex-shrink-0">📌</span>
               <div class="min-w-0 flex-1">
-                <span class="text-[10px] uppercase font-bold tracking-wider block">Mensaje Fijado</span>
+                <span class="text-[11px] uppercase font-bold tracking-wider block">Mensaje Fijado</span>
                 <p id="pinned-message-text" class="text-xs truncate font-medium">Contenido del mensaje...</p>
               </div>
             </div>
-            <button id="unpin-message-btn" type="button" title="Desfijar mensaje" class="p-1 text-xs font-bold cursor-pointer flex-shrink-0">✕</button>
+            <button id="unpin-message-btn" type="button" title="Desfijar mensaje" aria-label="Desfijar mensaje" class="se-touch h-7 w-7 rounded-lg flex items-center justify-center cursor-pointer flex-shrink-0"><svg class="se-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
           </div>
 
           <!-- BARRA DE BÚSQUEDA INTERNA -->
           <div id="chat-search-bar" class="hidden px-4 py-2 border-b border-[var(--border-subtle)] bg-[var(--chat-header-bg)] flex items-center gap-2 z-20">
-            <span class="text-sm flex-shrink-0">🔍</span>
-            <input id="chat-search-input" type="text" placeholder="Buscar en la conversación actual..."
+            <svg class="se-icon flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="chat-search-input" type="text" placeholder="Buscar en la conversación actual..." aria-label="Buscar en la conversación actual"
               class="flex-1 bg-[var(--search-bg)] border border-[var(--border-subtle)] rounded-xl px-3 py-1.5 text-xs focus:outline-none" />
-            <span id="chat-search-count" class="text-[11px] font-medium select-none whitespace-nowrap">0 de 0</span>
-            <div class="flex items-center gap-1 flex-shrink-0">
-              <button id="chat-search-prev-btn" type="button" title="Coincidencia anterior" class="h-7 w-7 rounded-lg border border-[var(--border-subtle)] flex items-center justify-center text-xs font-bold cursor-pointer">▲</button>
-              <button id="chat-search-next-btn" type="button" title="Coincidencia siguiente" class="h-7 w-7 rounded-lg border border-[var(--border-subtle)] flex items-center justify-center text-xs font-bold cursor-pointer">▼</button>
-              <button id="chat-search-close-btn" type="button" title="Cerrar búsqueda" class="h-7 w-7 rounded-lg border border-[var(--border-subtle)] flex items-center justify-center text-xs font-bold cursor-pointer">✕</button>
+            <span id="chat-search-count" class="text-[11px] font-medium select-none whitespace-nowrap" aria-live="polite">0 de 0</span>
+            <div class="flex items-center gap-2 flex-shrink-0">
+              <button id="chat-search-prev-btn" type="button" title="Coincidencia anterior" aria-label="Coincidencia anterior" class="se-touch h-7 w-7 rounded-lg border border-[var(--border-subtle)] flex items-center justify-center cursor-pointer"><svg class="se-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+              <button id="chat-search-next-btn" type="button" title="Coincidencia siguiente" aria-label="Coincidencia siguiente" class="se-touch h-7 w-7 rounded-lg border border-[var(--border-subtle)] flex items-center justify-center cursor-pointer"><svg class="se-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+              <button id="chat-search-close-btn" type="button" title="Cerrar búsqueda" aria-label="Cerrar búsqueda" class="se-touch h-7 w-7 rounded-lg border border-[var(--border-subtle)] flex items-center justify-center cursor-pointer"><svg class="se-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
             </div>
           </div>
 
@@ -709,19 +709,19 @@
             <div id="reply-preview-bar" class="hidden items-center justify-between p-2.5 mb-2 rounded-xl bg-[var(--col-list-bg)] border-l-4 border-[var(--bubble-outgoing-bg)] border border-[var(--border-subtle)]">
               <div class="flex flex-col min-w-0 flex-1 pr-2">
                 <div class="flex items-center gap-1.5">
-                  <span class="text-[10px] uppercase font-bold">Respondiendo a:</span>
+                  <span class="text-[11px] uppercase font-bold">Respondiendo a:</span>
                   <span id="reply-preview-name" class="text-xs font-bold truncate">Usuario</span>
                 </div>
                 <p id="reply-preview-text" class="text-xs text-[var(--text-secondary)] truncate mt-0.5">Mensaje...</p>
               </div>
-              <button id="cancel-reply-btn" type="button" title="Cancelar respuesta" class="h-7 w-7 rounded-lg flex items-center justify-center text-sm font-bold flex-shrink-0 cursor-pointer">✕</button>
+              <button id="cancel-reply-btn" type="button" title="Cancelar respuesta" aria-label="Cancelar respuesta" class="se-touch h-7 w-7 rounded-lg flex items-center justify-center flex-shrink-0 cursor-pointer"><svg class="se-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
             </div>
 
             <!-- Selector Flotante de Emoticones -->
             <div id="emoji-picker" class="hidden absolute bottom-20 left-6 z-50 p-3 rounded-2xl bg-[var(--col-list-bg)] border border-[var(--border-subtle)] shadow-xl w-72 max-w-[90vw]">
               <div class="flex items-center justify-between pb-2 mb-2 border-b border-[var(--border-subtle)] text-xs font-bold">
                 <span>Emoticones</span>
-                <button id="close-emoji-btn" type="button" aria-label="Cerrar emoticones" class="h-6 w-6 rounded-md flex items-center justify-center cursor-pointer">✕</button>
+                <button id="close-emoji-btn" type="button" aria-label="Cerrar emoticones" class="se-touch h-7 w-7 rounded-md flex items-center justify-center cursor-pointer"><svg class="se-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
               </div>
               <div class="grid grid-cols-6 gap-1.5 text-xl select-none">
                 <button type="button" class="emoji-btn h-9 w-9 rounded-xl cursor-pointer flex items-center justify-center">😀</button>
@@ -843,7 +843,7 @@
         <div class="flex items-center gap-2 min-w-0">
           <span class="font-bold text-[#F0F4F8] font-title truncate max-w-xs sm:max-w-md" id="lightbox-filename">imagen.jpg</span>
           <span id="lightbox-specs" class="badge-hd">HD 4096px</span>
-          <span id="lightbox-dimensions" class="text-[10px] font-mono text-[#94A3B8] hidden sm:inline">—</span>
+          <span id="lightbox-dimensions" class="text-[11px] font-mono text-[#94A3B8] hidden sm:inline">—</span>
         </div>
         <div class="flex items-center gap-2 flex-shrink-0">
           <a id="lightbox-download-btn" href="#" download class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#C5A059] to-[#99793D] hover:from-[#d4b068] hover:to-[#aa8846] text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5">
@@ -881,7 +881,7 @@
           <span class="text-[#C5A059] text-base" id="media-modal-icon">📤</span>
           <h3 class="font-bold text-base text-[#0A1A3A] font-title" id="media-modal-title">Confirmar Envío de Archivo</h3>
         </div>
-        <button id="close-send-media-btn" type="button" class="text-[#64748B] hover:text-[#0A1A3A] p-1 text-sm font-bold cursor-pointer">✕</button>
+        <button id="close-send-media-btn" type="button" aria-label="Cerrar envío de archivo" class="se-touch h-8 w-8 rounded-full flex items-center justify-center text-[#64748B] hover:text-[#0A1A3A] cursor-pointer"><svg class="se-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
 
       <!-- Previsualización Multimedia -->
@@ -904,21 +904,21 @@
               <span class="font-bold text-xs text-[#0A1A3A]">Estándar</span>
               <input type="radio" name="image-quality-radio" value="standard" checked title="Calidad estándar (~1600 px)" class="accent-[#C5A059]">
             </div>
-            <span class="text-[10px] text-[#64748B] font-mono">~1600 px (rápido)</span>
+            <span class="text-[11px] text-[#64748B] font-mono">~1600 px (rápido)</span>
           </label>
           <label class="quality-card p-2.5 rounded-xl border border-[rgba(197,160,89,0.25)] bg-[#F8FAFC] flex flex-col gap-1 cursor-pointer hover:border-[#C5A059] transition-all">
             <div class="flex items-center justify-between">
               <span class="font-bold text-xs text-[#C5A059]">⚡ HD</span>
               <input type="radio" name="image-quality-radio" value="hd" title="Calidad HD (hasta 4096 px)" class="accent-[#C5A059]">
             </div>
-            <span class="text-[10px] text-[#64748B] font-mono">Hasta 4096 px</span>
+            <span class="text-[11px] text-[#64748B] font-mono">Hasta 4096 px</span>
           </label>
           <label class="quality-card p-2.5 rounded-xl border border-[rgba(197,160,89,0.25)] bg-[#F8FAFC] flex flex-col gap-1 cursor-pointer hover:border-[#C5A059] transition-all">
             <div class="flex items-center justify-between">
               <span class="font-bold text-xs text-[#0072CE]">📦 Original</span>
               <input type="radio" name="image-quality-radio" value="raw" title="Calidad original sin compresión" class="accent-[#0072CE]">
             </div>
-            <span class="text-[10px] text-[#64748B] font-mono">Sin compresión</span>
+            <span class="text-[11px] text-[#64748B] font-mono">Sin compresión</span>
           </label>
         </div>
       </div>
@@ -969,7 +969,7 @@
           <p id="media-hub-subtitle" class="text-sm font-semibold text-[#0A1A3A] mt-0.5">Contacto</p>
           <p id="media-hub-meta" class="text-xs text-[#C5A059] font-mono mt-0.5">SYNC-XXXX</p>
         </div>
-        <button id="close-media-hub-btn" type="button" class="h-8 w-8 rounded-full hover:bg-[#F8FAFC] text-[#64748B] hover:text-[#0A1A3A] flex items-center justify-center font-bold text-sm cursor-pointer transition-colors">✕</button>
+        <button id="close-media-hub-btn" type="button" aria-label="Cerrar multimedia" class="se-touch h-8 w-8 rounded-full hover:bg-[#F8FAFC] text-[#64748B] hover:text-[#0A1A3A] flex items-center justify-center cursor-pointer transition-colors"><svg class="se-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
 
       <div class="flex border-b border-[rgba(197,160,89,0.18)] bg-[#F8FAFC] px-4 pt-2 gap-1 overflow-x-auto select-none">
@@ -998,7 +998,7 @@
         <h3 class="font-bold text-base text-[#0A1A3A] font-title flex items-center gap-2">
           <span># Crear Canal de Espacio de Trabajo</span>
         </h3>
-        <button id="close-create-channel-btn" type="button" class="text-gray-400 hover:text-[#0A1A3A] text-sm cursor-pointer">✕</button>
+        <button id="close-create-channel-btn" type="button" aria-label="Cerrar" class="se-touch h-8 w-8 rounded-full flex items-center justify-center text-gray-400 hover:text-[#0A1A3A] cursor-pointer"><svg class="se-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
       <div>
         <label for="channel-name-input" class="block text-xs font-semibold text-[#0A1A3A] mb-1">Nombre del Canal</label>
@@ -1024,7 +1024,7 @@
     <div class="bg-white rounded-3xl p-6 w-full max-w-md flex flex-col gap-3 shadow-2xl border border-[rgba(197,160,89,0.3)] text-[#0A1A3A]">
       <div class="flex items-center justify-between">
         <h3 id="channel-admin-title" class="font-bold text-base font-title">Canal</h3>
-        <button id="close-channel-admin-btn" type="button" class="text-gray-400 hover:text-[#0A1A3A] text-sm cursor-pointer" aria-label="Cerrar">✕</button>
+        <button id="close-channel-admin-btn" type="button" class="se-touch h-8 w-8 rounded-full flex items-center justify-center text-gray-400 hover:text-[#0A1A3A] cursor-pointer" aria-label="Cerrar"><svg class="se-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
       <div id="channel-admin-actions" class="flex flex-col gap-2"></div>
       <div id="channel-admin-form" class="hidden flex flex-col gap-2">
@@ -1051,7 +1051,7 @@
           </h3>
           <p id="export-modal-subtitle" class="text-xs text-[#C5A059] font-mono mt-0.5">Copia del historial guardado</p>
         </div>
-        <button id="close-export-modal-btn" type="button" aria-label="Cerrar modal de exportación" class="h-8 w-8 rounded-full hover:bg-[#F8FAFC] text-[#64748B] hover:text-[#0A1A3A] flex items-center justify-center font-bold text-sm cursor-pointer transition-colors">✕</button>
+        <button id="close-export-modal-btn" type="button" aria-label="Cerrar modal de exportación" class="se-touch h-8 w-8 rounded-full hover:bg-[#F8FAFC] text-[#64748B] hover:text-[#0A1A3A] flex items-center justify-center cursor-pointer transition-colors"><svg class="se-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
 
       <div id="export-report-content" class="p-6 overflow-y-auto flex-1 font-mono text-xs bg-[#F8FAFC] border-y border-gray-100 flex flex-col gap-3">
@@ -2122,6 +2122,9 @@
   document.getElementById('copy-sync-id-btn')?.addEventListener('click', async () => {
     if (!currentUser) return;
     try { await navigator.clipboard.writeText(currentUser.syncId); } catch (_) {}
+    const syncCopyBtn = document.getElementById('copy-sync-id-btn');
+    syncCopyBtn.classList.add('copied');
+    setTimeout(() => { syncCopyBtn.classList.remove('copied'); }, 1200);
     triggerPopupNotification('ID', currentUser.syncId, '✓');
   });
   document.getElementById('profile-logout-btn')?.addEventListener('click', () => logoutBtn.click());
@@ -2566,7 +2569,7 @@
           item.innerHTML = `
             <div class="w-full h-full flex flex-col items-center justify-center text-xs text-[#C5A059] group-hover:scale-105 transition-transform">
               <span class="text-lg">▶</span>
-              <span class="text-[9px] font-mono text-[#0A1A3A] mt-0.5 truncate px-1 max-w-full">${escapeHtml(f.name)}</span>
+              <span class="text-[11px] font-mono text-[#0A1A3A] mt-0.5 truncate px-1 max-w-full">${escapeHtml(f.name)}</span>
             </div>
             <span class="absolute top-1 left-1 px-1 py-0.5 rounded bg-black/70 text-[8px] font-mono text-[#C5A059]">H.264</span>
           `;
@@ -2615,10 +2618,10 @@
             <span class="text-sm text-[#C5A059]">📎</span>
             <div class="min-w-0">
               <p class="text-xs font-bold text-[#0A1A3A] truncate">${escapeHtml(f.name)}</p>
-              <p class="text-[10px] text-[#64748B] font-mono">${formatSize(f.size || 0)}</p>
+              <p class="text-[11px] text-[#64748B] font-mono">${formatSize(f.size || 0)}</p>
             </div>
           </div>
-          <a class="px-2 py-1 rounded bg-[#C5A059]/20 hover:bg-[#C5A059] text-[#C5A059] hover:text-[#0A1A3A] font-bold text-[10px] transition-colors flex-shrink-0">⬇</a>
+          <a class="px-2 py-1 rounded bg-[#C5A059]/20 hover:bg-[#C5A059] text-[#C5A059] hover:text-[#0A1A3A] font-bold text-[11px] transition-colors flex-shrink-0">⬇</a>
         `;
         const download = item.querySelector('a');
         setSafeUrl(download, 'href', f.url || f.data, 'download');
@@ -2793,7 +2796,7 @@
 
     if (totalCount > 1) {
       const countSpan = document.createElement('span');
-      countSpan.className = 'text-[10px] text-[#64748B] font-semibold';
+      countSpan.className = 'text-[11px] text-[#64748B] font-semibold';
       countSpan.textContent = totalCount;
       pill.appendChild(countSpan);
     }
@@ -2846,10 +2849,10 @@
         <div class="flex items-center justify-between gap-1.5">
           <div class="flex items-center gap-1.5 min-w-0">
             <img alt="" class="preview-favicon w-3.5 h-3.5 rounded-xs object-contain">
-            <span class="preview-domain text-[10px] uppercase font-bold text-[#C5A059] tracking-wider truncate"></span>
+            <span class="preview-domain text-[11px] uppercase font-bold text-[#C5A059] tracking-wider truncate"></span>
           </div>
           <div class="flex items-center gap-1 flex-shrink-0">
-            <a target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-lg bg-black/5 hover:bg-black/10 text-[#0A1A3A] text-[10px] font-bold transition-all cursor-pointer" title="Abrir en pestaña nueva">
+            <a target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-lg bg-black/5 hover:bg-black/10 text-[#0A1A3A] text-[11px] font-bold transition-all cursor-pointer" title="Abrir en pestaña nueva">
               ↗
             </a>
           </div>
@@ -4079,7 +4082,7 @@
     headerEl.className = `msg-meta${isGrouped ? ' msg-meta-grouped' : ''}${isLocal ? ' msg-meta-sent' : ' msg-meta-received'}`;
     headerEl.innerHTML = `
       <span class="msg-meta-sender font-bold tracking-wide"></span>
-      <span class="msg-meta-time font-mono text-[10px]"></span>
+      <span class="msg-meta-time font-mono text-[11px]"></span>
       ${checkIcon}
     `;
     headerEl.children[0].textContent = senderHeader;
@@ -4159,7 +4162,7 @@
       metaContainer.className = 'flex flex-col items-end gap-1 flex-shrink-0';
 
       const timeLbl = document.createElement('span');
-      timeLbl.className = 'font-mono text-[10px] text-[#64748B] font-bold';
+      timeLbl.className = 'font-mono text-[11px] text-[#64748B] font-bold';
       timeLbl.textContent = '0:00';
 
       const speedBtn = document.createElement('button');
@@ -4238,8 +4241,8 @@
           </video>
           <div class="video-meta-bar">
             <span class="video-codec-badge">H.264 / AAC HTML5</span>
-            <span class="video-filename text-[10px] font-mono text-[#64748B] truncate max-w-[160px]"></span>
-            <span class="text-[10px] font-mono text-[#C5A059] ml-auto">${formatSize(f.size || 0)}</span>
+            <span class="video-filename text-[11px] font-mono text-[#64748B] truncate max-w-[160px]"></span>
+            <span class="text-[11px] font-mono text-[#C5A059] ml-auto">${formatSize(f.size || 0)}</span>
           </div>
         `;
         setSafeUrl(vidContainer.querySelector('video'), 'src', fileUrl, 'video');
@@ -4284,7 +4287,7 @@
               <p class="font-bold text-xs text-[#0A1A3A] truncate"></p>
               ${heavyBadge}
             </div>
-            <p class="text-[10px] text-[#64748B] font-mono">${formatSize(f.size || 0)}</p>
+            <p class="text-[11px] text-[#64748B] font-mono">${formatSize(f.size || 0)}</p>
           </div>
         </div>
         <a
@@ -5164,13 +5167,13 @@
           </span>
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
-              <span class="text-[10px] font-bold text-waTeal uppercase tracking-wider">Espejo Móvil</span>
-              <span class="text-[10px] text-waTextSecondary font-mono">${timeStr}</span>
+              <span class="text-[11px] font-bold text-waTeal uppercase tracking-wider">Espejo Móvil</span>
+              <span class="text-[11px] text-waTextSecondary font-mono">${timeStr}</span>
             </div>
             <p class="font-bold text-waTextPrimary truncate text-xs"></p>
           </div>
         </div>
-        <button type="button" class="dismiss-mirror-btn text-waTextSecondary hover:text-waTextPrimary p-1 text-xs font-bold cursor-pointer">✕</button>
+        <button type="button" aria-label="Descartar notificación" class="dismiss-mirror-btn se-touch h-7 w-7 rounded-lg flex items-center justify-center flex-shrink-0 text-waTextSecondary hover:text-waTextPrimary cursor-pointer"><svg class="se-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
 
       <p class="text-xs text-waTextSecondary line-clamp-2 px-0.5"></p>
@@ -5304,7 +5307,7 @@
 
         item.innerHTML = `
           <img alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity p-2 flex flex-col justify-end text-white text-[10px]">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity p-2 flex flex-col justify-end text-white text-[11px]">
             <p class="truncate font-semibold"></p>
             <span class="text-white/80">${dateStr}</span>
           </div>
@@ -5404,7 +5407,7 @@
               <span>🎙️</span>
               <span class="audio-sender"></span>
             </span>
-            <span class="text-[10px] font-mono">${dateStr}</span>
+            <span class="text-[11px] font-mono">${dateStr}</span>
           </div>
           <audio controls class="w-full h-8 mt-1"></audio>
         `;
@@ -5460,14 +5463,14 @@
               🔗
             </div>
             <div class="min-w-0">
-              <span class="link-domain text-[10px] font-bold uppercase tracking-wider text-[#C5A059] bg-[#C5A059]/15 px-1.5 py-0.5 rounded border border-[#C5A059]/30"></span>
+              <span class="link-domain text-[11px] font-bold uppercase tracking-wider text-[#C5A059] bg-[#C5A059]/15 px-1.5 py-0.5 rounded border border-[#C5A059]/30"></span>
               <p class="text-xs text-[#0A1A3A] truncate font-medium mt-0.5"></p>
-              <span class="text-[10px] text-[#64748B]">${dateStr}</span>
+              <span class="text-[11px] text-[#64748B]">${dateStr}</span>
             </div>
           </div>
           <div class="flex items-center gap-1.5 flex-shrink-0">
-            <button type="button" class="copy-link-btn px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#F8FAFC] border border-[rgba(197,160,89,0.25)] text-xs text-[#64748B] hover:text-[#C5A059] font-semibold transition-colors cursor-pointer" title="Copiar enlace">
-              📋
+            <button type="button" class="copy-link-btn se-touch inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#F8FAFC] border border-[rgba(197,160,89,0.25)] text-[#64748B] hover:text-[#C5A059] transition-colors cursor-pointer" title="Copiar enlace" aria-label="Copiar enlace">
+              <svg class="se-icon se-icon-idle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="se-icon se-icon-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
             </button>
             <a target="_blank" rel="noopener noreferrer"
               class="px-2.5 py-1.5 rounded-xl bg-black/5 hover:bg-black/10 text-[#0A1A3A] font-bold text-xs shadow-xs transition-all flex items-center gap-1 cursor-pointer" title="Abrir en pestaña nueva">
@@ -5482,8 +5485,8 @@
         const copyBtn = item.querySelector('.copy-link-btn');
         copyBtn.addEventListener('click', () => {
           navigator.clipboard.writeText(linkItem.url).then(() => {
-            copyBtn.textContent = '✓';
-            setTimeout(() => { copyBtn.textContent = '📋'; }, 1500);
+            copyBtn.classList.add('copied');
+            setTimeout(() => { copyBtn.classList.remove('copied'); }, 1500);
           });
         });
 
@@ -5902,7 +5905,7 @@
       <div class="p-4 bg-white rounded-2xl border border-gray-200 flex flex-col gap-2">
         <div class="flex items-center justify-between border-b pb-2">
           <span class="font-bold text-xs text-[#0A1A3A] font-title">EXPORTACIÓN DE CONVERSACIÓN</span>
-          <span class="text-[10px] text-[#64748B]">${new Date(exp.exportedAt || exp.exportTimestamp).toLocaleString()}</span>
+          <span class="text-[11px] text-[#64748B]">${new Date(exp.exportedAt || exp.exportTimestamp).toLocaleString()}</span>
         </div>
         <p class="text-[11px] text-gray-600">Participantes: ${exp.participants.requester.formattedName || exp.participants.requester.syncId} ↔ ${exp.participants.contact.formattedName || exp.participants.contact.syncId}</p>
         <p class="text-[11px] text-gray-600">Mensajes incluidos: <strong class="text-[#0A1A3A] font-bold">${exp.totalMessages}</strong></p>
@@ -5910,7 +5913,7 @@
       <div class="flex flex-col gap-1.5 max-h-64 overflow-y-auto mt-2">
         ${exp.messages.map(m => `
           <div class="p-2.5 bg-white rounded-xl border border-gray-100 text-[11px] flex flex-col gap-0.5">
-            <div class="flex items-center justify-between text-[10px] text-gray-400 font-mono">
+            <div class="flex items-center justify-between text-[11px] text-gray-400 font-mono">
               <span>[${m.dateFormatted}]</span>
               <span class="uppercase">${escapeHtml(m.status || 'enviado')}</span>
             </div>
@@ -6235,16 +6238,16 @@
       if (!isEditing) {
         input.removeAttribute('readonly');
         input.focus();
-        btn.textContent = '✓';
         btn.classList.add('saving-mode');
+        if (btn.dataset.labelSave) btn.setAttribute('aria-label', btn.dataset.labelSave);
         row?.classList.add('editing');
       } else {
         if (storageKey) {
           input.setAttribute('readonly', 'readonly');
           try { localStorage.setItem(storageKey, input.value.trim()); } catch (_) {}
         }
-        btn.textContent = '✎';
         btn.classList.remove('saving-mode');
+        if (btn.dataset.labelEdit) btn.setAttribute('aria-label', btn.dataset.labelEdit);
         row?.classList.remove('editing');
         if (onConfirm) onConfirm(input.value.trim());
       }
@@ -6262,9 +6265,8 @@
       const phoneInput = document.getElementById('input-profile-phone');
       const phone = phoneInput ? phoneInput.value : '';
       try { await navigator.clipboard.writeText(phone.trim()); } catch (_) {}
-      const orig = btnCopyPhone.textContent;
-      btnCopyPhone.textContent = '✓';
-      setTimeout(() => { btnCopyPhone.textContent = orig; }, 1200);
+      btnCopyPhone.classList.add('copied');
+      setTimeout(() => { btnCopyPhone.classList.remove('copied'); }, 1200);
     });
   }
 
