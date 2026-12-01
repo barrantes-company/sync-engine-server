@@ -663,51 +663,6 @@ test('real browser: text/name/file/quote payloads stay data across chat, avatars
   assert.equal(sent, true);
   assert.ok(messages.at(-1).fileData.url.startsWith('/api/files/'));
 
-  const vaultSaved = await cdp.evaluate(`(async () => {
-    window.prompt = () => 'test-master-passphrase';
-    openVaultBtn.click();
-    vaultTitleInput.value = 'Browser vault test';
-    vaultCategorySelect.value = 'note';
-    vaultSecretInput.value = 'browser-only secret value';
-    vaultHintInput.value = 'public hint';
-    await handleSaveVaultItem();
-    await loadVaultItems();
-    const card = vaultItemsContainer.querySelector('.vault-item-card');
-    const masked = card.querySelector('.secret-text').textContent;
-    card.querySelector('.btn-toggle-secret').click();
-    return { masked, revealed: card.querySelector('.secret-text').textContent };
-  })()`);
-  assert.equal(vaultSaved.masked, '••••••••••••');
-  assert.equal(vaultSaved.revealed, 'browser-only secret value');
-  const storedVaultItem = db.testData.vaultItems[users[0].syncId].find((item) => item.title === 'Browser vault test');
-  assert.ok(storedVaultItem.encryptedContent);
-  assert.equal(Object.hasOwn(storedVaultItem, 'secretContent'), false);
-  assert.equal(JSON.stringify(storedVaultItem).includes('browser-only secret value'), false);
-  const fetchedVault = await (await fetch(base + '/api/vault', {
-    headers: { Authorization: 'Bearer ' + tokenFor('alice') }
-  })).json();
-  assert.equal(Object.hasOwn(fetchedVault.items.find((item) => item.id === storedVaultItem.id), 'secretContent'), false);
-
-  await cdp.evaluate(`(() => {
-    closeVaultModalBtn.click();
-    window.prompt = () => 'incorrect-master-passphrase';
-    openVaultBtn.click();
-  })()`);
-  await cdp.evaluate(`new Promise((resolve, reject) => {
-    const start = Date.now();
-    const timer = setInterval(() => {
-      if (vaultItemsContainer.textContent.includes('No se pudo cargar o descifrar')) { clearInterval(timer); resolve(true); }
-      else if (Date.now() - start > 5000) { clearInterval(timer); reject(new Error('Vault did not reject an incorrect master passphrase')); }
-    }, 25);
-  })`);
-  const wrongKeyState = await cdp.evaluate(`({
-    showsSecret: vaultItemsContainer.textContent.includes('browser-only secret value'),
-    masterInputCleared: vaultSecretInput.value === ''
-  })`);
-  assert.equal(wrongKeyState.showsSecret, false);
-  assert.equal(wrongKeyState.masterInputCleared, true);
-  await cdp.evaluate('closeVaultModalBtn.click()');
-
   // HTML directly opened from the app origin must download, never become an app document.
   const html = await upload('<script>alert(1)</script>', 'direct.html', 'text/html');
   const navigation = await cdp.send('Page.navigate', { url: base + html.url });

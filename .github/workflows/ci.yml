@@ -38,3 +38,8 @@ jobs:
 
     - name: Pruebas de integración y seguridad staging
       run: npm run test:staging
+
+    - name: Pruebas P0, navegador y distribución web
+      env:
+        CHROMIUM_SANDBOX_DISABLED: "1"
+      run: npm test && node --test tests/layout.test.js
