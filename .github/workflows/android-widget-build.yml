@@ -30,6 +30,9 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Verify native widget layout geometry
+        run: node --test tests/widget-layout.test.js
+
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:

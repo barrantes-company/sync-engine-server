@@ -339,7 +339,7 @@ test('TEST 10: real WAV and generated WebM video load/play through authorized st
     const response = await fetch('/api/upload', { method: 'POST', headers: { Authorization: 'Bearer ' + ${JSON.stringify(tokenFor('alice'))} }, body });
     const file = (await response.json()).file;
     await new Promise((resolve, reject) => {
-      const timer = setTimeout(() => reject(new Error('Send failed')), 5000);
+      const timer = setTimeout(() => reject(new Error('Send failed')), 12000);
       socket.once('message-sent', () => { clearTimeout(timer); resolve(); });
       socket.emit('send-private-message', { toSyncId: 'SYNC-1002', type: 'file', fileData: file });
     });

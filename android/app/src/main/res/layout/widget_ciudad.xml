@@ -5,27 +5,62 @@
     android:layout_height="match_parent"
     android:background="@android:color/transparent">
 
+    <ImageView
+        android:id="@+id/widget_frame_a"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY" />
+
     <ViewFlipper
         android:id="@+id/widget_flipper"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:autoStart="true"
-        android:flipInterval="4000"
+        android:flipInterval="4200"
         android:inAnimation="@anim/widget_fade_in"
         android:outAnimation="@anim/widget_fade_out">
         <ImageView
-            android:id="@+id/widget_frame_a"
+            android:id="@+id/widget_fx_0"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:importantForAccessibility="no"
-            android:scaleType="fitXY" />
+            android:scaleType="fitXY"
+            android:src="@drawable/widget_fx_aurora_0" />
         <ImageView
-            android:id="@+id/widget_frame_b"
+            android:id="@+id/widget_fx_1"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:importantForAccessibility="no"
-            android:scaleType="fitXY" />
+            android:scaleType="fitXY"
+            android:src="@drawable/widget_fx_aurora_1" />
+        <ImageView
+            android:id="@+id/widget_fx_2"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="fitXY"
+            android:src="@drawable/widget_fx_aurora_2" />
+        <ImageView
+            android:id="@+id/widget_fx_3"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="fitXY"
+            android:src="@drawable/widget_fx_aurora_3" />
     </ViewFlipper>
+
+    <ProgressBar
+        android:id="@+id/widget_fx_spinner"
+        android:layout_width="84dp"
+        android:layout_height="84dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="4dp"
+        android:indeterminate="true"
+        android:indeterminateDrawable="@drawable/widget_spinner_aurora"
+        android:indeterminateDuration="8000"
+        android:indeterminateOnly="true" />
 
     <LinearLayout
         android:id="@+id/widget_clock_block"
@@ -47,8 +82,12 @@
             android:format12Hour="h:mm"
             android:format24Hour="HH:mm"
             android:includeFontPadding="false"
-            android:singleLine="true"
             android:letterSpacing="-0.02"
+            android:shadowColor="#55020816"
+            android:shadowDx="0"
+            android:shadowDy="2"
+            android:shadowRadius="6"
+            android:singleLine="true"
             android:textColor="@color/widget_text"
             android:textSize="44sp" />
         <TextView
@@ -56,10 +95,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
+            android:ellipsize="end"
             android:fontFamily="@font/manrope_extrabold"
             android:includeFontPadding="false"
             android:singleLine="true"
-            android:ellipsize="end"
             android:textColor="@color/widget_text_secondary"
             android:textSize="14sp" />
     </LinearLayout>
@@ -67,29 +106,34 @@
     <LinearLayout
         android:id="@+id/widget_action_row"
         android:layout_width="match_parent"
-        android:layout_height="36dp"
+        android:layout_height="34dp"
         android:layout_gravity="bottom"
+        android:layout_marginStart="14dp"
+        android:layout_marginEnd="14dp"
+        android:layout_marginBottom="8dp"
         android:orientation="horizontal">
         <ImageButton
             android:id="@+id/widget_messages_action"
             android:layout_width="0dp"
             android:layout_height="match_parent"
+            android:layout_marginEnd="6dp"
             android:layout_weight="1"
-            android:background="@android:color/transparent"
+            android:background="@drawable/widget_ripple_action_dark"
             android:clickable="true"
             android:contentDescription="@string/widget_action_chats"
-            android:padding="8dp"
+            android:padding="7dp"
             android:scaleType="fitCenter"
             android:src="@drawable/ic_widget_chat_outline" />
         <ImageButton
             android:id="@+id/widget_calls_action"
             android:layout_width="0dp"
             android:layout_height="match_parent"
+            android:layout_marginStart="6dp"
             android:layout_weight="1"
-            android:background="@android:color/transparent"
+            android:background="@drawable/widget_ripple_action_dark"
             android:clickable="true"
             android:contentDescription="@string/widget_action_calls"
-            android:padding="8dp"
+            android:padding="7dp"
             android:scaleType="fitCenter"
             android:src="@drawable/ic_widget_call_outline" />
     </LinearLayout>
@@ -99,7 +143,7 @@
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:layout_gravity="end|top"
-        android:background="@android:color/transparent"
+        android:background="@drawable/widget_ripple_settings_dark"
         android:contentDescription="@string/configure_widget"
         android:padding="14dp"
         android:scaleType="fitCenter"

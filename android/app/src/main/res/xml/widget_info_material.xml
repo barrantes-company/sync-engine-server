@@ -5,7 +5,7 @@
     android:initialLayout="@layout/widget_material"
     android:minHeight="210dp"
     android:minWidth="240dp"
-    android:previewImage="@drawable/preview_anillo"
+    android:previewImage="@drawable/preview_material"
     android:resizeMode="horizontal|vertical"
     android:targetCellHeight="3"
     android:targetCellWidth="4"

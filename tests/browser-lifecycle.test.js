@@ -33,8 +33,8 @@ after(() => {
 test('a start that never reports DevTools is killed before the rejection and names executable, profile and stderr', { skip }, async () => {
   const pidFile = path.join(tempDir, 'silent.pid');
   const executable = fakeBrowser('silent.sh', `echo $$ > "${pidFile}"\necho "starting up" >&2\nexec sleep 600`);
-  await assert.rejects(startChromium(tempDir, { startupTimeoutMs: 400 }), (error) => {
-    assert.match(error.message, /Chromium startup timeout after 400 ms/);
+  await assert.rejects(startChromium(tempDir, { startupTimeoutMs: 1000 }), (error) => {
+    assert.match(error.message, /Chromium startup timeout after 1000 ms/);
     assert.ok(error.message.includes('executable: ' + executable));
     assert.match(error.message, /profile: .*browser-profile-/);
     assert.match(error.message, /starting up/);

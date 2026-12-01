@@ -3,6 +3,7 @@ package com.barrantesco.syncengine;
 import android.app.Activity;
 import android.appwidget.AppWidgetManager;
 import android.content.Intent;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.ViewGroup;
@@ -32,12 +33,12 @@ public final class WidgetConfigurationActivity extends Activity {
         LinearLayout page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
         page.setGravity(Gravity.CENTER_HORIZONTAL);
-        page.setPadding(dp(24), dp(32), dp(24), dp(24));
+        page.setPadding(dp(24), dp(36), dp(24), dp(24));
         page.setBackgroundColor(getColor(R.color.widget_config_background));
 
         TextView eyebrow = text(getString(R.string.widget_config_eyebrow), 12,
                 R.color.widget_config_accent);
-        eyebrow.setLetterSpacing(0.12f);
+        eyebrow.setLetterSpacing(0.14f);
         page.addView(eyebrow, matchWrap());
 
         TextView title = text(getString(R.string.widget_config_title), 28,
@@ -48,30 +49,42 @@ public final class WidgetConfigurationActivity extends Activity {
 
         TextView description = text(getString(R.string.widget_config_description), 14,
                 R.color.widget_text_secondary);
-        description.setPadding(0, 0, 0, dp(22));
+        description.setPadding(0, 0, 0, dp(24));
         page.addView(description, matchWrap());
+
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setPadding(dp(18), dp(16), dp(18), dp(16));
+        card.setBackground(roundBox(getColor(R.color.widget_config_surface), 0xFF223347, dp(18)));
 
         Switch transparent = new Switch(this);
         transparent.setText(R.string.widget_config_transparent);
         transparent.setTextColor(getColor(R.color.widget_text));
         transparent.setTextSize(16);
         transparent.setChecked(AppSettings.widgetTransparent(this, widgetId));
-        transparent.setPadding(dp(16), dp(16), dp(16), dp(16));
-        transparent.setBackgroundColor(getColor(R.color.widget_config_surface));
-        page.addView(transparent, matchWrap());
+        transparent.setThumbTintList(android.content.res.ColorStateList.valueOf(
+                getColor(R.color.widget_config_accent)));
+        transparent.setPadding(0, dp(4), 0, dp(8));
+        card.addView(transparent, matchWrap());
 
         TextView hint = text(getString(R.string.widget_config_hint), 12,
                 R.color.widget_text_secondary);
-        hint.setPadding(dp(4), dp(10), dp(4), dp(24));
-        page.addView(hint, matchWrap());
+        hint.setPadding(0, dp(4), 0, 0);
+        card.addView(hint, matchWrap());
+        page.addView(card, matchWrap());
 
         Button save = new Button(this);
         save.setText(R.string.widget_config_save);
+        save.setAllCaps(false);
+        save.setTextSize(15);
+        save.setTypeface(null, android.graphics.Typeface.BOLD);
         save.setTextColor(getColor(R.color.widget_config_button_text));
-        save.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
-                getColor(R.color.widget_config_accent)));
+        save.setBackground(roundBox(getColor(R.color.widget_config_accent), 0, dp(14)));
+        save.setPadding(dp(16), dp(14), dp(16), dp(14));
         save.setOnClickListener(view -> save(transparent.isChecked()));
-        page.addView(save, matchWrap());
+        LinearLayout.LayoutParams saveParams = matchWrap();
+        saveParams.topMargin = dp(24);
+        page.addView(save, saveParams);
         return page;
     }
 
@@ -82,6 +95,14 @@ public final class WidgetConfigurationActivity extends Activity {
         Intent result = new Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId);
         setResult(RESULT_OK, result);
         finish();
+    }
+
+    private GradientDrawable roundBox(int fill, int stroke, int radius) {
+        GradientDrawable shape = new GradientDrawable();
+        shape.setColor(fill);
+        shape.setCornerRadius(radius);
+        if (stroke != 0) shape.setStroke(dp(1), stroke);
+        return shape;
     }
 
     private TextView text(String value, int size, int colorResource) {

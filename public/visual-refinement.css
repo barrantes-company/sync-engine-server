@@ -841,7 +841,7 @@ img.se-image-failed {
   border-bottom-left-radius: 5px !important;
 }
 
-#chat-messages > .msg-item.message-row > .chat-bubble-inner * {
+#chat-messages > .msg-item.message-row > .chat-bubble-inner :not(.message-footer-bar):not(.message-footer-bar *) {
   color: inherit !important;
 }
 
