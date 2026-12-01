@@ -2,16 +2,18 @@
 <resources>
     <string name="app_name">SYNC ENGINE</string>
     <string name="widget_name">SYNC ENGINE</string>
-    <string name="widget_ciudad">Pulse panorámico 4×2</string>
-    <string name="widget_ciudad_hint">Hora con accesos directos independientes a mensajes y llamadas</string>
-    <string name="widget_compacto">Hora compacta 3×2</string>
-    <string name="widget_compacto_hint">Reloj claro compacto con acceso directo a chats</string>
-    <string name="widget_anillo">Pulso orbital 2×2</string>
-    <string name="widget_anillo_hint">Reloj compacto con animación orbital sutil</string>
+    <string name="widget_ciudad">Pulso panorámico 4×2</string>
+    <string name="widget_ciudad_hint">Diseño en dos columnas con actividad y accesos a mensajes y llamadas</string>
+    <string name="widget_compacto">Barra rápida 4×1</string>
+    <string name="widget_compacto_hint">Cápsula delgada Frost con hora y controles rápidos de chats, llamadas y sync</string>
+    <string name="widget_anillo">Orbe orbital 2×2</string>
+    <string name="widget_anillo_hint">Esfera circular OLED con órbita 60 FPS y acceso directo a chats</string>
     <string name="widget_material">Centro de control 4×3</string>
-    <string name="widget_material_hint">Panel de actividad con accesos directos a chats y llamadas</string>
+    <string name="widget_material_hint">Panel Bento esmeralda con telemetría y 4 controles directos</string>
     <string name="widget_action_chats">Abrir chats</string>
     <string name="widget_action_calls">Abrir llamadas</string>
+    <string name="widget_action_sync">Sincronizar ahora</string>
+    <string name="widget_action_settings">Abrir ajustes</string>
     <string name="widget_config_eyebrow">SYNC ENGINE / WIDGET</string>
     <string name="widget_config_title">Apariencia</string>
     <string name="widget_config_description">Elige cómo se integra esta instancia con el fondo de tu pantalla de inicio.</string>

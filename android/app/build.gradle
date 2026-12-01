@@ -10,8 +10,8 @@ android {
         applicationId 'com.barrantesco.syncengine'
         minSdk 23
         targetSdk 35
-        versionCode 6
-        versionName '1.3.0'
+        versionCode 7
+        versionName '1.4.0'
         def firebaseApiKey = (System.getenv('FIREBASE_ANDROID_API_KEY') ?: '').replace('\\', '\\\\').replace('"', '\\"')
         def firebaseProjectId = (System.getenv('FIREBASE_PROJECT_ID') ?: '').replace('\\', '\\\\').replace('"', '\\"')
         def firebaseAppId = (System.getenv('FIREBASE_ANDROID_APP_ID') ?: '').replace('\\', '\\\\').replace('"', '\\"')

@@ -65,9 +65,12 @@
         android:id="@+id/widget_clock_block"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="top|start"
-        android:gravity="center_horizontal"
-        android:orientation="vertical">
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="10dp">
         <TextClock
             android:id="@+id/widget_clock"
             android:layout_width="match_parent"
@@ -75,7 +78,7 @@
             android:fontFamily="@font/manrope_extrabold"
             android:format12Hour="h:mm"
             android:format24Hour="HH:mm"
-            android:gravity="center_horizontal"
+            android:gravity="center"
             android:includeFontPadding="false"
             android:letterSpacing="-0.02"
             android:shadowColor="#66020816"
@@ -84,7 +87,7 @@
             android:shadowRadius="8"
             android:singleLine="true"
             android:textColor="@color/widget_text"
-            android:textSize="44sp" />
+            android:textSize="36sp" />
         <TextView
             android:id="@+id/widget_date"
             android:layout_width="match_parent"
@@ -92,11 +95,11 @@
             android:layout_marginTop="2dp"
             android:ellipsize="end"
             android:fontFamily="@font/manrope_extrabold"
-            android:gravity="center_horizontal"
+            android:gravity="center"
             android:includeFontPadding="false"
             android:singleLine="true"
             android:textColor="@color/widget_text_secondary"
-            android:textSize="14sp" />
+            android:textSize="12sp" />
     </LinearLayout>
 
     <ImageButton
@@ -108,5 +111,6 @@
         android:contentDescription="@string/configure_widget"
         android:padding="14dp"
         android:scaleType="fitCenter"
-        android:src="@drawable/ic_widget_settings" />
+        android:src="@drawable/ic_widget_settings"
+        android:visibility="gone" />
 </FrameLayout>

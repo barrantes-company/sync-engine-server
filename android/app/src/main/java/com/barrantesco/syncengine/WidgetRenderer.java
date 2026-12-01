@@ -61,9 +61,13 @@ final class WidgetRenderer {
         Canvas canvas = new Canvas(bitmap);
         // Keep bitmap and live TextClock geometry in dp even when the Binder budget scales the bitmap.
         canvas.scale(width / (float) layout.width, height / (float) layout.height);
-        float radius = Math.min(layout.width, layout.height) * 0.13f;
+        float radius = shapeRadius(layout, style);
         Path clip = new Path();
-        clip.addRoundRect(new RectF(0f, 0f, layout.width, layout.height), radius, radius, Path.Direction.CW);
+        if (style == STYLE_MINIMAL) {
+            clip.addCircle(layout.width * 0.5f, layout.height * 0.5f, radius, Path.Direction.CW);
+        } else {
+            clip.addRoundRect(new RectF(0f, 0f, layout.width, layout.height), radius, radius, Path.Direction.CW);
+        }
         canvas.clipPath(clip);
         background(canvas, layout, style, phase, transparent, AppSettings.animations(context));
         activity(canvas, context, layout, style, transparent);
@@ -71,25 +75,36 @@ final class WidgetRenderer {
         return bitmap;
     }
 
+    private static float shapeRadius(WidgetLayout layout, int style) {
+        if (style == STYLE_MINIMAL) return Math.min(layout.width, layout.height) * 0.49f;
+        if (style == STYLE_COMPACT) return layout.height * 0.49f;
+        return Math.min(layout.width, layout.height) * 0.13f;
+    }
+
     private static void frameEdge(Canvas canvas, WidgetLayout layout, int style, boolean transparent, float radius) {
         Paint edge = paint();
         edge.setStyle(Paint.Style.STROKE);
-        edge.setStrokeWidth(1f);
+        edge.setStrokeWidth(1.1f);
         if (style == STYLE_COMPACT) {
-            edge.setColor(transparent ? 0x668398AC : 0xCCFFFFFF);
+            edge.setColor(transparent ? 0x778398AC : 0xDDFFFFFF);
         } else if (style == STYLE_MATERIAL) {
-            edge.setColor(transparent ? 0x6670F2D0 : 0x4270F2D0);
+            edge.setColor(transparent ? 0x6670F2D0 : 0x4870F2D0);
         } else {
-            edge.setColor(transparent ? 0x667DD3FC : 0x36FFFFFF);
+            edge.setColor(transparent ? 0x777DD3FC : 0x40FFFFFF);
+        }
+        if (style == STYLE_MINIMAL) {
+            canvas.drawCircle(layout.width * 0.5f, layout.height * 0.5f, radius - 0.6f, edge);
+            return;
         }
         canvas.drawRoundRect(new RectF(0.5f, 0.5f, layout.width - 0.5f, layout.height - 0.5f), radius, radius, edge);
 
         // Top specular bevel for glass depth.
         Paint highlight = paint();
         highlight.setShader(new LinearGradient(0f, 0f, layout.width, 0f,
-                new int[] {0x00FFFFFF, style == STYLE_COMPACT ? 0xDDFFFFFF : 0x55FFFFFF, 0x00FFFFFF},
+                new int[] {0x00FFFFFF, style == STYLE_COMPACT ? 0xEEFFFFFF : 0x55FFFFFF, 0x00FFFFFF},
                 null, Shader.TileMode.CLAMP));
-        canvas.drawRect(radius, 0.8f, layout.width - radius, 1.8f, highlight);
+        float inset = Math.min(radius, layout.width * 0.25f);
+        canvas.drawRect(inset, 0.8f, layout.width - inset, 1.8f, highlight);
     }
 
     private static void background(Canvas canvas, WidgetLayout layout, int style, int phase,
@@ -206,6 +221,10 @@ final class WidgetRenderer {
 
         if (style == STYLE_MINIMAL) {
             minimalBadge(canvas, context, layout, signedIn, showCounters, transparent);
+            return;
+        }
+        if (style == STYLE_COMPACT) {
+            // Single-row 4x1 pill: live clock on left, quick actions on right.
             return;
         }
 

@@ -106,32 +106,53 @@
 
     <LinearLayout
         android:id="@+id/widget_action_row"
-        android:layout_width="wrap_content"
-        android:layout_height="48dp"
-        android:layout_gravity="bottom|end"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="14dp"
         android:layout_marginEnd="14dp"
-        android:layout_marginBottom="8dp"
+        android:layout_marginBottom="10dp"
         android:gravity="center"
         android:orientation="horizontal">
         <ImageButton
             android:id="@+id/widget_messages_action"
             android:layout_width="44dp"
             android:layout_height="44dp"
-            android:layout_marginEnd="8dp"
+            android:layout_marginEnd="10dp"
             android:background="@drawable/widget_circle_dark"
             android:contentDescription="@string/widget_action_chats"
-            android:padding="12dp"
+            android:padding="11dp"
             android:scaleType="fitCenter"
             android:src="@drawable/ic_widget_chat_outline" />
         <ImageButton
             android:id="@+id/widget_calls_action"
             android:layout_width="44dp"
             android:layout_height="44dp"
+            android:layout_marginEnd="10dp"
             android:background="@drawable/widget_circle_violet"
             android:contentDescription="@string/widget_action_calls"
-            android:padding="12dp"
+            android:padding="11dp"
             android:scaleType="fitCenter"
             android:src="@drawable/ic_widget_call_outline" />
+        <ImageButton
+            android:id="@+id/widget_sync_action"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/widget_circle_dark"
+            android:contentDescription="@string/widget_action_sync"
+            android:padding="11dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_widget_sync_outline" />
+        <ImageButton
+            android:id="@+id/widget_tune_action"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/widget_circle_dark"
+            android:contentDescription="@string/widget_action_settings"
+            android:padding="11dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_widget_tune_outline" />
     </LinearLayout>
 
     <ImageButton
