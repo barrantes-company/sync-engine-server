@@ -98,6 +98,12 @@ public final class MainActivity extends Activity {
                 view.setTextColor(WHITE);
                 return view;
             }
+
+            @Override public View getDropDownView(int position, View convertView, android.view.ViewGroup parent) {
+                TextView view = (TextView) super.getDropDownView(position, convertView, parent);
+                view.setTextColor(WHITE);
+                return view;
+            }
         });
         int current = ZONE_VALUES.indexOf(AppSettings.timeZone(this));
         zones.setSelection(Math.max(current, 0));

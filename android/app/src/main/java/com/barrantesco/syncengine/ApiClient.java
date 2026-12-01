@@ -68,8 +68,16 @@ final class ApiClient {
         JSONObject body = new JSONObject().put("username", username).put("password", password);
         JSONObject json = request("POST", origin + "/api/auth/login", null, body.toString());
         JSONObject user = json.optJSONObject("user");
+        JSONObject data = json.optJSONObject("data");
+        String token = json.optString("token", "");
+        if (token.isEmpty() && data != null) {
+            token = data.optString("access_token", data.optString("token", ""));
+        }
+        if (token.isEmpty()) {
+            throw new JSONException("No token found in response");
+        }
         String name = user != null ? user.optString("formattedName", username) : username;
-        return new Session(json.getString("token"), name);
+        return new Session(token, name);
     }
 
     /** Obtiene mensajes sin leer y llamadas perdidas desde {@code callsSince}. */
@@ -153,6 +161,9 @@ final class ApiClient {
     }
 
     private static String read(InputStream stream) throws IOException {
+        if (stream == null) {
+            return "";
+        }
         try (InputStream in = stream) {
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             byte[] buffer = new byte[4096];

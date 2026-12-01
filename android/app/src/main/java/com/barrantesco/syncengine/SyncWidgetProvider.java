@@ -8,6 +8,7 @@ import android.appwidget.AppWidgetProviderInfo;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.os.Build;
 import android.os.Bundle;
@@ -117,11 +118,14 @@ public class SyncWidgetProvider extends AppWidgetProvider {
             style = WidgetRenderer.STYLE_MINIMAL;
         }
         Bundle options = manager.getAppWidgetOptions(widgetId);
-        int widthDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH,
-                options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250));
-        int heightDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT,
-                options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 180));
-        int[] size = WidgetRenderer.size(context, widthDp, heightDp);
+        boolean landscape = context.getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
+        int widthDp = options.getInt(landscape ? AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH
+                : AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250);
+        int heightDp = options.getInt(landscape ? AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT
+                : AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 180);
+        WidgetLayout geometry = WidgetLayout.forSize(widthDp, heightDp,
+                context.getResources().getConfiguration().fontScale);
+        int[] size = WidgetRenderer.size(context, geometry.width, geometry.height);
 
         int layout;
         switch (style) {
@@ -142,12 +146,15 @@ public class SyncWidgetProvider extends AppWidgetProvider {
 
         boolean animations = AppSettings.animations(context);
         boolean transparent = AppSettings.widgetTransparent(context, widgetId);
-        Bitmap frameA = WidgetRenderer.render(context, size[0], size[1], style, 0, transparent);
+        Bitmap frameA = WidgetRenderer.render(context, size[0], size[1], style, 0, transparent, geometry);
         views.setImageViewBitmap(R.id.widget_frame_a, frameA);
         if (animations) {
             views.setImageViewBitmap(R.id.widget_frame_b,
-                    WidgetRenderer.render(context, size[0], size[1], style, 1, transparent));
-            views.setInt(R.id.widget_flipper, "setFlipInterval", 4000);
+                    WidgetRenderer.render(context, size[0], size[1], style, 1, transparent, geometry));
+            int interval = style == WidgetRenderer.STYLE_MINIMAL ? 6200
+                    : style == WidgetRenderer.STYLE_COMPACT ? 6800
+                    : style == WidgetRenderer.STYLE_CHROMATIC ? 7400 : 8000;
+            views.setInt(R.id.widget_flipper, "setFlipInterval", interval);
         } else {
             views.setImageViewBitmap(R.id.widget_frame_b, frameA);
             views.setInt(R.id.widget_flipper, "setFlipInterval", 86400000);
@@ -161,18 +168,33 @@ public class SyncWidgetProvider extends AppWidgetProvider {
         views.setString(R.id.widget_clock, "setTimeZone", zone);
         views.setCharSequence(R.id.widget_clock, "setFormat12Hour", fmt12);
         views.setCharSequence(R.id.widget_clock, "setFormat24Hour", fmt24);
-        views.setTextViewTextSize(R.id.widget_clock, TypedValue.COMPLEX_UNIT_DIP,
-                heightDp * (style == WidgetRenderer.STYLE_MINIMAL ? 0.30f
-                        : style == WidgetRenderer.STYLE_COMPACT ? 0.30f : 0.28f));
-        views.setTextViewText(R.id.widget_date, WidgetRenderer.date(context));
-        views.setTextViewTextSize(R.id.widget_date, TypedValue.COMPLEX_UNIT_DIP,
-                Math.max(10f, heightDp * 0.055f));
+        views.setTextViewTextSize(R.id.widget_clock, TypedValue.COMPLEX_UNIT_DIP, geometry.clockSize);
+        views.setTextViewText(R.id.widget_date, WidgetRenderer.date(context, geometry.clockWidth < 260f));
+        views.setTextViewTextSize(R.id.widget_date, TypedValue.COMPLEX_UNIT_DIP, geometry.dateSize);
+        float density = context.getResources().getDisplayMetrics().density;
+        int padding = Math.round(geometry.padding * density);
+        int trailingControl = style == WidgetRenderer.STYLE_MINIMAL ? 0 : 48;
+        views.setViewPadding(R.id.widget_clock_block, padding, padding,
+                padding + Math.round(trailingControl * density), 0);
+        String activity = AppSettings.isLoggedIn(context) && AppSettings.showCounters(context)
+                ? context.getResources().getQuantityString(R.plurals.messages_count, AppSettings.unread(context), AppSettings.unread(context))
+                    + ", " + context.getResources().getQuantityString(R.plurals.calls_count, AppSettings.missed(context), AppSettings.missed(context))
+                : context.getString(R.string.tap_to_open);
+        views.setContentDescription(R.id.widget_root, context.getString(R.string.widget_name) + ", " + activity);
         if (style != WidgetRenderer.STYLE_MINIMAL) {
             views.setViewVisibility(R.id.widget_city, View.GONE);
+        } else {
+            views.setViewVisibility(R.id.widget_settings, View.GONE);
         }
         if (style == WidgetRenderer.STYLE_MATERIAL) {
             views.setTextColor(R.id.widget_clock, context.getColor(R.color.widget_material_text));
             views.setTextColor(R.id.widget_date, context.getColor(R.color.widget_material_secondary));
+        } else if (style == WidgetRenderer.STYLE_COMPACT) {
+            views.setTextColor(R.id.widget_clock, context.getColor(R.color.widget_compact_text));
+            views.setTextColor(R.id.widget_date, context.getColor(R.color.widget_compact_secondary));
+            views.setImageViewResource(R.id.widget_settings, R.drawable.ic_widget_chat_outline);
+            views.setInt(R.id.widget_settings, "setColorFilter", context.getColor(R.color.widget_compact_text));
+            views.setContentDescription(R.id.widget_settings, context.getString(R.string.widget_action_chats));
         } else {
             views.setTextColor(R.id.widget_clock, context.getColor(R.color.widget_text));
             views.setTextColor(R.id.widget_date, context.getColor(R.color.widget_text_secondary));
@@ -182,17 +204,35 @@ public class SyncWidgetProvider extends AppWidgetProvider {
                 context, widgetId, new Intent(context, OpenAppActivity.class)
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-        views.setOnClickPendingIntent(R.id.widget_settings, PendingIntent.getActivity(
-                context, widgetId + 10000, new Intent(context, WidgetConfigurationActivity.class)
-                        .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId)
-                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+        if (style == WidgetRenderer.STYLE_COMPACT) {
+            views.setOnClickPendingIntent(R.id.widget_settings, widgetRoute(context, widgetId, "chats"));
+        } else if (style != WidgetRenderer.STYLE_MINIMAL) {
+            views.setOnClickPendingIntent(R.id.widget_settings, PendingIntent.getActivity(
+                    context, widgetId + 10000, new Intent(context, WidgetConfigurationActivity.class)
+                            .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+        }
+        if (style == WidgetRenderer.STYLE_CHROMATIC || style == WidgetRenderer.STYLE_MATERIAL) {
+            views.setOnClickPendingIntent(R.id.widget_messages_action,
+                    widgetRoute(context, widgetId + 20000, "chats"));
+            views.setOnClickPendingIntent(R.id.widget_calls_action,
+                    widgetRoute(context, widgetId + 30000, "calls"));
+        }
         manager.updateAppWidget(widgetId, views);
 
         if (AppSettings.isLoggedIn(context)) {
             long until = AppSettings.bannerUntil(context);
             if (until > System.currentTimeMillis()) scheduleBannerExpiry(context, until);
         }
+    }
+
+    private static PendingIntent widgetRoute(Context context, int requestCode, String view) {
+        Intent intent = new Intent(context, OpenAppActivity.class)
+                .putExtra(OpenAppActivity.EXTRA_WIDGET_VIEW, view)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        return PendingIntent.getActivity(context, requestCode, intent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
     private static PendingIntent tickIntent(Context context) {
