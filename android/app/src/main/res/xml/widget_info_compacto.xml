@@ -5,7 +5,7 @@
     android:initialLayout="@layout/widget_compacto"
     android:minHeight="110dp"
     android:minWidth="180dp"
-    android:previewImage="@drawable/preview_ciudad"
+    android:previewImage="@drawable/preview_compacto"
     android:resizeMode="horizontal|vertical"
     android:targetCellHeight="2"
     android:targetCellWidth="3"

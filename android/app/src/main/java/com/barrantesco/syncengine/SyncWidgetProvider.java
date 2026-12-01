@@ -146,17 +146,18 @@ public class SyncWidgetProvider extends AppWidgetProvider {
 
         boolean animations = AppSettings.animations(context);
         boolean transparent = AppSettings.widgetTransparent(context, widgetId);
-        Bitmap frameA = WidgetRenderer.render(context, size[0], size[1], style, 0, transparent, geometry);
-        views.setImageViewBitmap(R.id.widget_frame_a, frameA);
+        Bitmap frameBase = WidgetRenderer.render(context, size[0], size[1], style, 0, transparent, geometry);
+        views.setImageViewBitmap(R.id.widget_frame_a, frameBase);
         if (animations) {
-            views.setImageViewBitmap(R.id.widget_frame_b,
-                    WidgetRenderer.render(context, size[0], size[1], style, 1, transparent, geometry));
-            int interval = style == WidgetRenderer.STYLE_MINIMAL ? 6200
-                    : style == WidgetRenderer.STYLE_COMPACT ? 6800
-                    : style == WidgetRenderer.STYLE_CHROMATIC ? 7400 : 8000;
+            int interval = style == WidgetRenderer.STYLE_MINIMAL ? 3600
+                    : style == WidgetRenderer.STYLE_COMPACT ? 4000
+                    : style == WidgetRenderer.STYLE_CHROMATIC ? 4200 : 4600;
+            views.setViewVisibility(R.id.widget_flipper, View.VISIBLE);
+            views.setViewVisibility(R.id.widget_fx_spinner, View.VISIBLE);
             views.setInt(R.id.widget_flipper, "setFlipInterval", interval);
         } else {
-            views.setImageViewBitmap(R.id.widget_frame_b, frameA);
+            views.setViewVisibility(R.id.widget_flipper, View.GONE);
+            views.setViewVisibility(R.id.widget_fx_spinner, View.GONE);
             views.setInt(R.id.widget_flipper, "setFlipInterval", 86400000);
         }
 
