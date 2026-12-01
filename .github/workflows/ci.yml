@@ -27,5 +27,14 @@ jobs:
     - name: Instalar dependencias
       run: npm ci
 
+    - name: Lint de sintaxis JS
+      run: npm run lint
+
     - name: Verificación Unitaria desacoplada V1
       run: npm run test:ci
+
+    - name: Pruebas de licencias y resumen de widgets
+      run: npm run test:license && node --test tests/widget-summary.test.js && node tests/no-speed-insights.test.js
+
+    - name: Pruebas de integración y seguridad staging
+      run: npm run test:staging

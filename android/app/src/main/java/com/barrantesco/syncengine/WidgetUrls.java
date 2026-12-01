@@ -9,6 +9,7 @@ import java.net.URISyntaxException;
 final class WidgetUrls {
     static final String PREFERENCES = "widget_settings";
     private static final String DEFAULT_URL = "default_widget_url";
+    private static final String LEGACY_DEFAULT_URL = "https://sync-engine-server.onrender.com/";
 
     private WidgetUrls() {
     }
@@ -18,12 +19,44 @@ final class WidgetUrls {
      * la URL centralizada de la variante compilada.
      */
     static String defaultUrl(Context context) {
-        String saved = preferences(context).getString(DEFAULT_URL, "");
-        return saved.isEmpty() ? NetworkConfig.HTTP_BASE_URL : saved;
+        SharedPreferences prefs = preferences(context);
+        String saved = prefs.getString(DEFAULT_URL, "");
+        if (saved.isEmpty()) return NetworkConfig.HTTP_BASE_URL;
+
+        // Migrate the previous built-in host on upgrade while preserving custom URLs.
+        String migrated = migrateLegacyDefault(saved);
+        if (!saved.equals(migrated)) {
+            prefs.edit().putString(DEFAULT_URL, migrated).apply();
+        }
+        return migrated;
     }
 
     static void saveDefaultUrl(Context context, String url) {
         preferences(context).edit().putString(DEFAULT_URL, url).apply();
+    }
+
+    static String widgetUrl(Context context, int widgetId) {
+        String key = "widget_url_" + widgetId;
+        SharedPreferences prefs = preferences(context);
+        String saved = prefs.getString(key, "");
+        if (saved.isEmpty()) return defaultUrl(context);
+
+        String migrated = migrateLegacyDefault(saved);
+        if (!saved.equals(migrated)) prefs.edit().putString(key, migrated).apply();
+        return migrated;
+    }
+
+    static void saveWidgetUrl(Context context, int widgetId, String url) {
+        if (widgetId < 0) return;
+        preferences(context).edit().putString("widget_url_" + widgetId, url).apply();
+    }
+
+    private static String migrateLegacyDefault(String value) {
+        if (origin(value).equals(origin(LEGACY_DEFAULT_URL))
+                && appUrl(value).equals(appUrl(LEGACY_DEFAULT_URL))) {
+            return NetworkConfig.HTTP_BASE_URL;
+        }
+        return value;
     }
 
     /** Convierte una URL antigua de widget.html en la raíz de la aplicación. */

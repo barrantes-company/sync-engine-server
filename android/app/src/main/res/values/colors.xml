@@ -13,4 +13,6 @@
     <color name="widget_config_button_text">#061216</color>
     <color name="widget_material_text">#E9FFF2</color>
     <color name="widget_material_secondary">#8FB9A0</color>
+    <color name="widget_compact_text">#142234</color>
+    <color name="widget_compact_secondary">#526275</color>
 </resources>

@@ -74,7 +74,6 @@ public final class WebAppActivity extends Activity {
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
-        settings.setDatabaseEnabled(true);
         settings.setLoadsImagesAutomatically(true);
         settings.setJavaScriptCanOpenWindowsAutomatically(false);
         settings.setSupportMultipleWindows(false);
@@ -241,6 +240,7 @@ public final class WebAppActivity extends Activity {
         return missing.toArray(new String[0]);
     }
 
+    @SuppressWarnings("deprecation")
     @Override public void onBackPressed() {
         if (webView != null && !showingError) {
             webView.evaluateJavascript(
@@ -274,8 +274,15 @@ public final class WebAppActivity extends Activity {
     private final class ThemeBridge {
         @JavascriptInterface
         public void setTheme(String theme) {
-            boolean dark = "energy".equals(theme);
-            int color = Color.parseColor(dark ? "#060911" : "#ECEAF8");
+            boolean dark = "gothic-noir".equals(theme) || "aurora-plum".equals(theme);
+            String surface;
+            switch (theme) {
+                case "gothic-noir": surface = "#1d1a1a"; break;
+                case "aurora-plum": surface = "#281e33"; break;
+                case "forest-sage": surface = "#f6faf5"; break;
+                default: surface = "#ffffff"; break;
+            }
+            int color = Color.parseColor(surface);
             runOnUiThread(() -> applySystemTheme(color, dark));
         }
 

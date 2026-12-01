@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SYNC ENGINE · Flujo público</title>
+  <link rel="stylesheet" href="./public-flow.css">
+</head>
+<body>
+  <main class="prototype-shell">
+    <header class="prototype-header">
+      <div>
+        <p class="eyebrow">PROTOCOLO DE EXPERIENCIA</p>
+        <h1>SYNC ENGINE</h1>
+      </div>
+      <div class="prototype-status" aria-live="polite">
+        <span class="status-dot" id="connection-dot"></span>
+        <span id="connection-label">Conectado</span>
+        <button id="connection-toggle" class="link-button" type="button">Simular offline</button>
+      </div>
+    </header>
+
+    <section class="prototype-progress" aria-label="Progreso del flujo">
+      <span class="progress-step is-active" data-step="1">1. Cuenta</span>
+      <span class="progress-line"></span>
+      <span class="progress-step" data-step="2">2. Identidad</span>
+      <span class="progress-line"></span>
+      <span class="progress-step" data-step="3">3. Chat</span>
+    </section>
+
+    <section id="screen-register" class="screen auth-screen" aria-labelledby="register-title">
+      <div class="auth-copy">
+        <span class="brand-mark" aria-hidden="true">∞</span>
+        <p class="eyebrow">MENSAJERÍA PRIVADA</p>
+        <h2 id="register-title">Habla con tu gente</h2>
+        <p>Encuentra a tus contactos y empieza a hablar.</p>
+      </div>
+      <form id="register-form" class="card form-card">
+        <div class="form-heading">
+          <h3>Crear cuenta</h3>
+          <p>Usaremos tu correo para confirmar la cuenta.</p>
+        </div>
+        <label for="display-name">Nombre visible</label>
+        <input id="display-name" name="displayName" autocomplete="name" placeholder="Ej. Laura Méndez" required>
+        <label for="email">Correo electrónico</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="tu@correo.com" required>
+        <label for="password">Contraseña</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="Mínimo 8 caracteres" required>
+        <p id="register-error" class="field-message error" role="alert" hidden></p>
+        <button class="primary-button" type="submit">Continuar</button>
+        <p class="form-footnote">Al continuar crearás una cuenta personal. Las funciones de organización aparecen solo cuando están habilitadas.</p>
+      </form>
+    </section>
+
+    <section id="screen-identity" class="screen identity-screen" aria-labelledby="identity-title" hidden>
+      <div class="card identity-card">
+        <span class="success-icon" aria-hidden="true">✓</span>
+        <p class="eyebrow">CUENTA LISTA</p>
+        <h2 id="identity-title">Ya estás dentro</h2>
+        <p>Comparte tu usuario o código para que tus contactos te encuentren.</p>
+        <div class="sync-id-row">
+          <div>
+            <strong id="user-handle">@laura.mendez</strong>
+            <code id="sync-id">4827</code>
+          </div>
+          <button id="copy-id" class="secondary-button" type="button">Copiar código</button>
+        </div>
+        <p id="copy-status" class="field-message success" role="status" hidden>ID copiado.</p>
+        <button id="continue-to-chat" class="primary-button" type="button">Ir a mis chats</button>
+      </div>
+    </section>
+
+    <section id="screen-chats" class="screen app-screen" aria-labelledby="chats-title" hidden>
+      <aside class="chat-list card">
+        <div class="list-heading">
+          <div>
+            <p class="eyebrow">ESPACIO PERSONAL</p>
+            <h2 id="chats-title">Chats</h2>
+          </div>
+          <span class="count-badge" aria-label="Cero conversaciones">0</span>
+        </div>
+        <button id="new-chat" class="new-chat-button" type="button"><span aria-hidden="true">＋</span> Nuevo chat</button>
+        <form id="contact-form" class="contact-form" hidden>
+          <label for="contact-id">Usuario o código</label>
+          <div class="contact-form-row">
+            <input id="contact-id" name="contactId" placeholder="@laura.mendez o 4827" required>
+            <button class="primary-button" type="submit">Buscar</button>
+          </div>
+          <p id="contact-error" class="field-message error" role="alert" hidden></p>
+        </form>
+        <div class="empty-list" id="empty-list">
+          <span class="empty-icon" aria-hidden="true">☷</span>
+          <h3>Aún no tienes conversaciones</h3>
+          <p>Agrega un contacto por su ID SYNC para comenzar.</p>
+        </div>
+        <div id="contact-result" class="contact-result" hidden>
+          <div class="avatar">LM</div>
+          <div>
+            <strong>Laura Méndez</strong>
+            <span>@laura.mendez · 4827 · Disponible</span>
+          </div>
+          <button id="open-contact" class="small-button" type="button">Abrir</button>
+        </div>
+      </aside>
+
+      <section class="conversation card" aria-labelledby="conversation-title">
+        <div class="conversation-empty" id="conversation-empty">
+          <span class="empty-icon large" aria-hidden="true">◌</span>
+          <h2>Selecciona o crea un chat</h2>
+          <p>Tu conversación aparecerá aquí.</p>
+          <button class="secondary-button" type="button" data-focus-new-chat>Agregar contacto</button>
+        </div>
+        <div class="conversation-active" id="conversation-active" hidden>
+          <header class="conversation-header">
+            <button class="back-button" id="back-to-list" type="button" aria-label="Volver a chats">‹</button>
+            <div class="avatar">LM</div>
+            <div>
+              <h2 id="conversation-title">Laura Méndez</h2>
+            <p>@laura.mendez · Disponible</p>
+            </div>
+          </header>
+          <div class="message-area" id="message-area" aria-live="polite">
+            <p class="day-label">HOY</p>
+            <div class="message received"><p>Hola, ¿podemos revisar el proyecto?</p><time>10:28</time></div>
+          </div>
+          <form id="message-form" class="composer">
+            <label for="message-input" class="sr-only">Escribe un mensaje</label>
+            <input id="message-input" placeholder="Escribe un mensaje..." autocomplete="off">
+            <button class="primary-button send-button" type="submit">Enviar</button>
+          </form>
+          <p id="message-status" class="message-status" role="status"></p>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script src="./public-flow.js"></script>
+</body>
+</html>

@@ -566,18 +566,25 @@ test('real browser: text/name/file/quote payloads stay data across chat, avatars
       const contact = { syncId: 'SYNC-1002', cleanDisplayName: attack, formattedName: attack, avatarUrl: quotedUrl, lastMessage: { text: attack } };
       renderContacts([contact]); updateDrawerContact(contact);
       applyProfileUpdate({ syncId: currentUser.syncId, avatarUrl: quotedUrl, cleanDisplayName: attack }); openProfileSettings();
-      return { text, imageAlt, downloadName, previewTitle: preview.querySelector('p.font-bold').textContent,
+      const dismissIcons = [...document.querySelectorAll('#mirrored-notification-container .dismiss-mirror-btn > svg')];
+      return { text, imageAlt, downloadName, dismissIcons: dismissIcons.map(node => node.outerHTML),
+        previewTitle: preview.querySelector('p.font-bold').textContent,
         contactName: contactsList.querySelector('p.font-bold').textContent,
         injected: [chatMessages, contactsList, mediaHubContent, drawerMediaContent, activeChatAvatar,
           popupNotifications, document.getElementById('mirrored-notification-container'), preview]
-          .reduce((sum, element) => sum + element.querySelectorAll('[onerror], [onload], svg, script').length, 0), xss: window.__xss };
+          .flatMap(element => [...element.querySelectorAll('[onerror], [onload], svg, script')])
+          .filter(node => !dismissIcons.includes(node)).map(node => node.outerHTML), xss: window.__xss };
     })()`);
     assert.equal(result.text, attack);
     assert.equal(result.imageAlt, attack);
     assert.equal(result.downloadName, attack);
     assert.equal(result.previewTitle, attack);
     assert.equal(result.contactName, attack);
-    assert.equal(result.injected, 0);
+    assert.ok(result.dismissIcons.length > 0);
+    for (const icon of result.dismissIcons) {
+      assert.equal(icon, '<svg class="se-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>');
+    }
+    assert.deepEqual(result.injected, []);
     assert.equal(result.xss, 0);
     await cdp.evaluate(`selectContact('SYNC-1002')`); // Exercises the actual chat-header avatar sink.
   }
