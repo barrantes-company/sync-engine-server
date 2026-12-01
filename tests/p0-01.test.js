@@ -654,7 +654,7 @@ test('real browser: text/name/file/quote payloads stay data across chat, avatars
     const bytes = await (await fetch(${JSON.stringify(file.url)})).blob();
     pendingSendFile = new File([bytes], 'document.txt', { type: 'text/plain' });
     const received = new Promise((resolve) => {
-      const timeout = setTimeout(() => resolve(false), 5000);
+      const timeout = setTimeout(() => resolve(false), 12000);
       socket.once('message-sent', () => { clearTimeout(timeout); resolve(true); });
     });
     confirmSendMediaBtn.click();

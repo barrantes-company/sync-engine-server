@@ -39,10 +39,20 @@ jobs:
     - name: Pruebas de integración y seguridad staging
       run: npm run test:staging
 
-    - name: Pruebas P0 y navegador (npm test)
+    - name: Pruebas ciclo de vida navegador
       env:
         CHROMIUM_SANDBOX_DISABLED: "1"
-      run: npm test
+      run: node tests/browser-lifecycle.test.js
+
+    - name: Pruebas P0-01 (seguridad y navegador)
+      env:
+        CHROMIUM_SANDBOX_DISABLED: "1"
+      run: node tests/p0-01.test.js
+
+    - name: Pruebas P0-02 (medios y streaming)
+      env:
+        CHROMIUM_SANDBOX_DISABLED: "1"
+      run: node tests/p0-02.test.js
 
     - name: Pruebas de distribución web y contraste
       env:
