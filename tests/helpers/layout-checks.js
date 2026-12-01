@@ -88,6 +88,9 @@ window.runLayoutChecks = async function () {
 
 window.runThemeChecks = async function () {
   const results = [];
+  const settleStyle = document.createElement('style');
+  settleStyle.textContent = '*,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important;}';
+  document.head.append(settleStyle);
   const nav = view => document.querySelector('[data-se-view="' + view + '"]').click();
   const wait = (ms = 100) => new Promise(resolve => setTimeout(resolve, ms));
   const color = value => {
@@ -144,5 +147,6 @@ window.runThemeChecks = async function () {
   nav('settings');
   document.querySelector('[data-settings-tab="style"]').click();
   options[0].click();
+  settleStyle.remove();
   return results;
 };
