@@ -112,7 +112,10 @@ test("DATA-01: real server exits before listening when its DB is corrupt", { tim
   assert.equal(fs.readFileSync(file, "utf8"), "{broken");
 });
 
-test("the real server handles SIGTERM with a clean exit", { timeout: 10000 }, async (t) => {
+test("the real server handles SIGTERM with a clean exit", {
+  timeout: 10000,
+  skip: process.platform === "win32" ? "Windows child.kill('SIGTERM') terminates without running POSIX signal handlers" : false
+}, async (t) => {
   const { dir } = fixture(t);
   const child = spawn(process.execPath, ["--require", path.join(__dirname, "helpers/no-network-interfaces.js"), path.join(root, "server.js")], {
     cwd: root, env: { PATH: process.env.PATH, NODE_ENV: "test", PORT: "0", DATA_DIR: dir,

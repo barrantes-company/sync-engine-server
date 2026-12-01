@@ -29,3 +29,8 @@ render-schema.json
 .test-artifacts/
 
 .worktree-*
+*.apk
+outputs/
+.codex-attachments/
+.gradle-user-home/
+tests/sync-layout-browser-*/

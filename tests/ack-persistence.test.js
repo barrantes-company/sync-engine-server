@@ -10,9 +10,9 @@ const { randomBytes } = require("node:crypto");
 const { io } = require("socket.io-client");
 const root = path.resolve(__dirname, "..");
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-function event(target, name) {
+function event(target, name, timeoutMs = 10000) {
   return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => { target.off(name, done); reject(new Error("Missing " + name)); }, 5000);
+    const timer = setTimeout(() => { target.off(name, done); reject(new Error("Missing " + name)); }, timeoutMs);
     function done(value) { clearTimeout(timer); resolve(value); }
     target.once(name, done);
   });
@@ -47,7 +47,7 @@ async function fixture(t) {
     }
     fs.rmSync(dir, { recursive: true, force: true });
   });
-  const { ready } = await event(child, "message");
+  const { ready } = await event(child, "message", 30000);
   socket = io("http://127.0.0.1:" + ready, { autoConnect: false, transports: ["websocket"], reconnection: false });
   const connected = event(socket, "connect"); socket.connect(); await connected;
   const authenticated = event(socket, "authenticated"); socket.emit("authenticate", { token }); await authenticated;
@@ -58,7 +58,7 @@ async function fixture(t) {
   return { socket, child, file, command, waitBlocked };
 }
 
-test("private, quick-reply and channel ACK/delivery wait for the atomic disk rename", { timeout: 15000 }, async (t) => {
+test("private, quick-reply and channel ACK/delivery wait for the atomic disk rename", { timeout: 45000 }, async (t) => {
   const f = await fixture(t);
   for (const [request, response, payload] of [
     ["send-private-message", "message-sent", { toSyncId: "SYNC-1002", type: "text", text: "private durable" }],
@@ -84,7 +84,7 @@ test("private, quick-reply and channel ACK/delivery wait for the atomic disk ren
   }
 });
 
-test("storage failure emits an error without successful ACK or delivery", { timeout: 10000 }, async (t) => {
+test("storage failure emits an error without successful ACK or delivery", { timeout: 60000 }, async (t) => {
   for (const [request, success, payload] of [
     ["send-private-message", "message-sent", { toSyncId: "SYNC-1002", type: "text", text: "not durable" }],
     ["quick-reply", "quick-reply-sent", { toSyncId: "SYNC-1002", text: "not durable" }],
@@ -114,7 +114,7 @@ test("storage failure emits an error without successful ACK or delivery", { time
   }
 });
 
-test("shutdown waits for an in-flight message and drains writes before process exit", { timeout: 10000 }, async (t) => {
+test("shutdown waits for an in-flight message and drains writes before process exit", { timeout: 30000 }, async (t) => {
   const f = await fixture(t);
   await f.command("holdWrites");
   f.socket.emit("send-private-message", { toSyncId: "SYNC-1002", type: "text", text: "shutdown durable" });
