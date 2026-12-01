@@ -20,7 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/sync_effects.css">
-<link rel="stylesheet" href="/visual-refinement.css?v=visual-20">
+<link rel="stylesheet" href="/visual-refinement.css?v=layout-21">
 <script>
 (function () {
   const current = new URL(location.href);
@@ -193,10 +193,10 @@
 
         <!-- Perfil: Miniatura circular del avatar del usuario + etiqueta Perfil -->
         <button class="nav-rail-btn se-nav-item se-nav-profile" id="btn-profile" data-se-view="profile" type="button" aria-label="Perfil" title="Editar perfil">
-          <div class="rail-avatar-thumb" id="rail-avatar-box">
+          <span class="rail-avatar-thumb" id="rail-avatar-box">
             <img id="header-user-avatar" class="hidden" alt="Avatar">
             <span id="rail-avatar-fallback" class="se-nav-avatar">SE</span>
-          </div>
+          </span>
           <span>Perfil</span>
         </button>
 
@@ -274,7 +274,7 @@
             <circle cx="11" cy="11" r="8"/>
             <line x1="21" y1="21" x2="16.65" y2="16.65"/>
           </svg>
-          <input type="text" id="contact-search-input" maxlength="20" placeholder="Buscar o ID" autocomplete="off">
+          <input type="text" id="contact-search-input" maxlength="20" placeholder="Buscar o ID" aria-label="Buscar o ID" autocomplete="off">
         </div>
         <p id="contact-action-msg" class="field-error hidden"></p>
       </div>
@@ -299,10 +299,7 @@
         </div>
       </section>
 
-      <!-- ====================================================================
-           DRAWER DESLIZANTE 1: EDITAR PERFIL (transform: translateX(0))
-           ==================================================================== -->
-      <div id="edit-profile-modal" class="wa-drawer" role="dialog" aria-modal="true" aria-labelledby="profile-settings-title">
+      <div id="edit-profile-modal" class="wa-drawer hidden" role="region" aria-labelledby="profile-settings-title">
         <div class="wa-drawer-header">
           <button class="wa-back-btn" id="close-profile-modal-btn" type="button" title="Volver" aria-label="Volver">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -310,7 +307,7 @@
               <polyline points="12 19 5 12 12 5"/>
             </svg>
           </button>
-          <h3 id="profile-settings-title">Editar perfil</h3>
+          <h3 id="profile-settings-title" tabindex="-1">Mi perfil</h3>
         </div>
 
         <div class="wa-drawer-body">
@@ -378,21 +375,11 @@
             </div>
           </div>
 
-          <!-- Teléfono con botón de copiar al portapapeles -->
-          <div class="wa-info-block">
-            <label class="wa-field-label" for="input-profile-phone">Teléfono</label>
-            <div class="wa-editable-row">
-              <input type="text" id="input-profile-phone" class="wa-inline-input" value="+51 977 838 232" readonly>
-              <button class="wa-inline-edit-btn" id="btn-copy-phone" type="button" title="Copiar teléfono" aria-label="Copiar teléfono"><svg class="se-icon se-icon-idle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="se-icon se-icon-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
-            </div>
-          </div>
-
           <!-- Código ID Único (Inmutable — Identidad criptográfica del nodo/usuario) -->
           <div class="wa-info-block">
             <label class="wa-field-label">Código ID (Identificador Único)</label>
             <div class="wa-editable-row wa-immutable-row">
               <span id="profile-sync-id" class="wa-inline-input font-mono">SYNC-0000</span>
-              <span class="wa-immutable-badge" title="Asignado por el servidor al crear la cuenta; no editable">🔒 Inmutable</span>
               <button id="copy-sync-id-btn" type="button" class="wa-inline-edit-btn" title="Copiar mi Código SYNC" aria-label="Copiar mi Código SYNC"><svg class="se-icon se-icon-idle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="se-icon se-icon-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
             </div>
           </div>
@@ -404,10 +391,7 @@
         </div>
       </div>
 
-      <!-- ====================================================================
-           DRAWER DESLIZANTE 2: EDICIÓN (Estilo, Chats y Notificaciones)
-           ==================================================================== -->
-      <div id="drawer-settings" class="wa-drawer" role="dialog" aria-label="Edición y Ajustes">
+      <div id="drawer-settings" class="wa-drawer" role="region" aria-labelledby="settings-drawer-title">
         <div class="wa-drawer-header">
           <button class="wa-back-btn" id="btn-close-settings-drawer" type="button" title="Volver" aria-label="Volver">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -415,7 +399,7 @@
               <polyline points="12 19 5 12 12 5"/>
             </svg>
           </button>
-          <h3 id="settings-drawer-title">Estilo del chat</h3>
+          <h3 id="settings-drawer-title" tabindex="-1">Estilo del chat</h3>
           <button class="wa-icon-btn" id="btn-reset-styles" type="button" title="Restablecer estilo predeterminado">↻</button>
         </div>
 
@@ -427,6 +411,7 @@
         </div>
 
         <div class="wa-drawer-body">
+          <button id="settings-profile-btn" type="button" class="workspace-account-btn">Mi perfil <span>Nombre, foto e identidad</span></button>
           <!-- PESTAÑA 1: ESTILO (Estilo del chat) -->
           <div class="settings-tab-pane" id="pane-style">
             <!-- Switch Trama de fondo en el chat -->
@@ -456,26 +441,34 @@
                 <span class="interface-theme-preview theme-preview-frozen"></span>
                 <span><strong>Frozen lake</strong><small>Hielo y azul pizarra</small></span>
               </button>
+              <button class="interface-theme-option" type="button" data-interface-theme="forest-sage" role="radio" aria-checked="false">
+                <span class="interface-theme-preview theme-preview-forest"></span>
+                <span><strong>Forest sage</strong><small>Salvia y verde bosque</small></span>
+              </button>
+              <button class="interface-theme-option" type="button" data-interface-theme="aurora-plum" role="radio" aria-checked="false">
+                <span class="interface-theme-preview theme-preview-plum"></span>
+                <span><strong>Aurora plum</strong><small>Ciruela y lavanda</small></span>
+              </button>
             </div>
           </div>
 
           <!-- PESTAÑA 2: CHATS (Ajustes de chats) -->
           <div class="settings-tab-pane hidden" id="pane-chats">
             <button class="wa-setting-card-btn" id="btn-cycle-media-quality" type="button">
-              <div class="wa-setting-icon">🖼️</div>
-              <div class="wa-setting-info">
+              <span class="wa-setting-icon">🖼️</span>
+              <span class="wa-setting-info">
                 <strong>Calidad de subida de los archivos multimedia</strong>
                 <small id="label-media-quality">Estándar (1600px)</small>
-              </div>
+              </span>
               <span class="wa-chevron">›</span>
             </button>
 
             <button class="wa-setting-card-btn" id="btn-toggle-autodownload" type="button">
-              <div class="wa-setting-icon">⬇️</div>
-              <div class="wa-setting-info">
+              <span class="wa-setting-icon">⬇️</span>
+              <span class="wa-setting-info">
                 <strong>Descarga automática de archivos multimedia</strong>
                 <small id="label-autodownload">Fotos, audios y documentos activados</small>
-              </div>
+              </span>
               <span class="wa-chevron">›</span>
             </button>
 
@@ -518,26 +511,26 @@
           <!-- PESTAÑA 3: NOTIFICACIONES -->
           <div class="settings-tab-pane hidden" id="pane-notifs">
             <button class="wa-setting-card-btn" id="notif-row-msg" type="button">
-              <div class="wa-setting-info">
+              <span class="wa-setting-info">
                 <strong>Mensajes</strong>
                 <small id="notif-msg-state">Activadas</small>
-              </div>
+              </span>
               <span class="wa-chevron">›</span>
             </button>
 
             <button class="wa-setting-card-btn" id="notif-row-groups" type="button">
-              <div class="wa-setting-info">
+              <span class="wa-setting-info">
                 <strong>Grupos y Canales</strong>
                 <small id="notif-groups-state">Activadas</small>
-              </div>
+              </span>
               <span class="wa-chevron">›</span>
             </button>
 
             <button class="wa-setting-card-btn" id="notif-row-calls" type="button">
-              <div class="wa-setting-info">
+              <span class="wa-setting-info">
                 <strong>Llamadas</strong>
                 <small id="notif-calls-state">Activadas</small>
-              </div>
+              </span>
               <span class="wa-chevron">›</span>
             </button>
 
@@ -595,10 +588,7 @@
 
     </aside>
 
-    <!-- ======================================================================
-         FASE 5: PANEL CENTRAL DE CONVERSACIÓN (1fr — CERO COLUMNA DERECHA)
-         ====================================================================== -->
-    <main id="chat-panel-container">
+    <main id="chat-panel-container" aria-label="Área de trabajo">
       <div id="workspace-split-container">
         <section id="chat-panel" class="chat-view doodles-enabled">
 
@@ -956,7 +946,7 @@
   <div id="mirrored-notification-container" class="fixed top-5 left-1/2 -translate-x-1/2 sm:left-auto sm:right-5 sm:translate-x-0 z-50 flex flex-col gap-3 max-w-sm w-[92vw] sm:w-full pointer-events-auto"></div>
 
   <!-- AUDIO REMOTO WEBRTC -->
-  <audio id="remote-audio" autoplay playsinline></audio>
+  <audio id="remote-audio" autoplay></audio>
 
   <!-- MODAL: CENTRO DE ARCHIVOS Y MEDIOS COMPARTIDOS -->
   <div id="media-hub-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
@@ -1957,7 +1947,8 @@
     }
 
     if (activeContactSyncId === user.syncId) {
-      activeChatName.textContent = user.formattedName || `${user.syncId} - ${user.cleanDisplayName || ''}`;
+      activeChatName.textContent = user.cleanDisplayName || user.formattedName || user.syncId;
+      activeChatName.title = activeChatName.textContent;
       if (contact) updateDrawerContact(contact);
     }
   }
@@ -2194,11 +2185,13 @@
     document.getElementById('drawer-settings')?.classList.remove('open');
     editProfileModal.classList.remove('hidden');
     editProfileModal.classList.add('open');
+    window.dispatchEvent(new CustomEvent('sync-engine-profile-opened'));
   }
 
   function closeProfileDrawer() {
     editProfileModal.classList.remove('open');
     editProfileModal.classList.add('hidden');
+    document.querySelector('[data-se-view="chats"]')?.click();
   }
 
   if (openEditProfileBtn) openEditProfileBtn.addEventListener('click', openProfileSettings);
@@ -3115,7 +3108,8 @@
       activeChatAvatar.textContent = contact.syncId.replace('SYNC-', '');
     }
 
-    activeChatName.textContent = contact.formattedName;
+    activeChatName.textContent = contact.cleanDisplayName || contact.formattedName;
+    activeChatName.title = activeChatName.textContent;
     activeChatId.textContent = 'ID: ' + contact.syncId;
     updateContactHeaderStatus();
     updateDrawerContact(contact);
@@ -6090,15 +6084,15 @@
 
   const applyTheme = (theme) => {
     const legacyThemes = { 'sync-blue': 'ink-wash', energy: 'gothic-noir', mist: 'urban-loft', slate: 'frozen-lake' };
-    const availableThemes = ['ink-wash', 'gothic-noir', 'urban-loft', 'frozen-lake'];
+    const availableThemes = ['ink-wash', 'gothic-noir', 'urban-loft', 'frozen-lake', 'forest-sage', 'aurora-plum'];
     const selected = availableThemes.includes(theme) ? theme : (legacyThemes[theme] || 'ink-wash');
-    const isDark = selected === 'gothic-noir';
+    const isDark = selected === 'gothic-noir' || selected === 'aurora-plum';
     app.dataset.seTheme = selected;
     document.documentElement.dataset.seTheme = selected;
     document.body.classList.toggle('dark-mode', isDark);
     try { localStorage.setItem('sync-engine-theme', selected); } catch (_) {}
     const themeMeta = document.querySelector('meta[name="theme-color"]') || document.head.appendChild(Object.assign(document.createElement('meta'), { name: 'theme-color' }));
-    themeMeta.content = isDark ? '#101827' : '#f4f7fb';
+    themeMeta.content = getComputedStyle(document.documentElement).getPropertyValue('--chat-header-bg').trim();
     if (window.SyncAndroid && typeof window.SyncAndroid.setTheme === 'function') {
       window.SyncAndroid.setTheme(selected);
     }
@@ -6108,6 +6102,7 @@
   applyTheme(initialTheme);
 
   const setActiveNav = (view) => {
+    app.dataset.activeView = view;
     nav?.querySelectorAll('[data-se-view]').forEach(button => {
       const active = button.dataset.seView === view;
       button.classList.toggle('is-active', active);
@@ -6136,6 +6131,7 @@
   };
 
   const showWorkspace = () => {
+    closeDrawers();
     document.body.classList.remove('mobile-view-calls');
     if (callsHome) callsHome.classList.add('hidden');
     if (split) split.classList.remove('hidden');
@@ -6143,6 +6139,14 @@
     document.getElementById('sidebar-dms-view')?.classList.remove('hidden');
     document.getElementById('sidebar-channels-view')?.classList.add('hidden');
   };
+
+  window.addEventListener('sync-engine-profile-opened', () => {
+    setActiveNav('profile');
+    document.getElementById('profile-settings-title')?.focus();
+  });
+  document.getElementById('settings-profile-btn')?.addEventListener('click', () => {
+    nav?.querySelector('[data-se-view="profile"]')?.click();
+  });
 
   window.addEventListener('sync-engine-chat-opened', () => {
     showWorkspace();
@@ -6178,6 +6182,7 @@
       }
       drawerSettings?.classList.add('open');
       setActiveNav('settings');
+      document.getElementById('settings-drawer-title')?.focus();
       return;
     }
     closeDrawers();
@@ -6259,21 +6264,9 @@
     document.getElementById('save-profile-btn')?.click();
   });
 
-  const btnCopyPhone = document.getElementById('btn-copy-phone');
-  if (btnCopyPhone) {
-    btnCopyPhone.addEventListener('click', async () => {
-      const phoneInput = document.getElementById('input-profile-phone');
-      const phone = phoneInput ? phoneInput.value : '';
-      try { await navigator.clipboard.writeText(phone.trim()); } catch (_) {}
-      btnCopyPhone.classList.add('copied');
-      setTimeout(() => { btnCopyPhone.classList.remove('copied'); }, 1200);
-    });
-  }
-
   // Drawer 2: Edición (Estilo, Chats, Notificaciones)
   document.getElementById('btn-close-settings-drawer')?.addEventListener('click', () => {
-    drawerSettings?.classList.remove('open');
-    setActiveNav('chats');
+    nav?.querySelector('[data-se-view="chats"]')?.click();
   });
 
   const settingsTitleMap = {
@@ -6382,7 +6375,7 @@
     const toast = document.getElementById('popup-notifications');
     if (!toast) return;
     const card = document.createElement('div');
-    card.className = 'bg-[#0a1122] text-white px-4 py-3 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2 pointer-events-auto';
+    card.className = 'b2b-toast px-4 py-3 rounded-xl shadow-lg text-sm font-semibold flex items-center gap-2 pointer-events-auto';
     card.textContent = '🔔 Notificación de prueba de Sync Engine activa.';
     toast.appendChild(card);
     setTimeout(() => card.remove(), 3500);
@@ -6443,8 +6436,7 @@
       return true;
     }
     if (drawerSettings && drawerSettings.classList.contains('open')) {
-      drawerSettings.classList.remove('open');
-      setActiveNav('chats');
+      document.getElementById('btn-close-settings-drawer')?.click();
       return true;
     }
     if (document.body.classList.contains('mobile-view-chat')) {
