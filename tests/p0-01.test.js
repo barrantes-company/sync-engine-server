@@ -91,7 +91,7 @@ after(async () => {
   if (socketServer) await new Promise((resolve) => socketServer.close(resolve));
   if (server && server.listening) await new Promise((resolve) => server.close(resolve));
   if (db) await db.writeDb(db.testData);
-  if (tempDir) fs.rmSync(tempDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+  if (tempDir) { try { fs.rmSync(tempDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }); } catch (_) {} }
 });
 
 async function profile(avatarUrl) {
