@@ -89,7 +89,7 @@ window.runLayoutChecks = async function () {
 window.runThemeChecks = async function () {
   const results = [];
   const nav = view => document.querySelector('[data-se-view="' + view + '"]').click();
-  const wait = () => new Promise(resolve => setTimeout(resolve, 100));
+  const wait = (ms = 100) => new Promise(resolve => setTimeout(resolve, ms));
   const color = value => {
     const numbers = value.match(/[\d.]+/g).map(Number);
     return [numbers[0], numbers[1], numbers[2], numbers[3] ?? 1];
@@ -116,7 +116,7 @@ window.runThemeChecks = async function () {
     nav('settings');
     document.querySelector('[data-settings-tab="style"]').click();
     option.click();
-    await wait();
+    await wait(320);
     results.push({ name: theme + ' applies and persists selection', ok: document.documentElement.dataset.seTheme === theme && localStorage.getItem('sync-engine-theme') === theme && option.getAttribute('aria-checked') === 'true' });
     inspect(theme, '.interface-theme-option strong, .interface-theme-option small, .settings-group-label, #settings-profile-btn, #settings-profile-btn span');
     document.querySelector('[data-settings-tab="notifs"]').click();
